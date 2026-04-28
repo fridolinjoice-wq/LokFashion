@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>EcoMarket | Mix &amp; Match</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#fcf9f8",
+                        "surface": "#fcf9f8",
+                        "on-tertiary-container": "#dcdbd6",
+                        "background": "#fcf9f8",
+                        "inverse-on-surface": "#f3f0f0",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#afd0a1",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#dcd9d9",
+                        "inverse-surface": "#303030",
+                        "primary-fixed-dim": "#afd0a1",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#eae7e7",
+                        "on-background": "#1b1c1c",
+                        "outline-variant": "#c3c8bd",
+                        "primary": "#334f2b",
+                        "surface-container": "#f0eded",
+                        "secondary-container": "#fed8c5",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e4e2e1",
+                        "on-tertiary-fixed": "#1b1c19",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#73796f",
+                        "on-primary-fixed": "#062104",
+                        "tertiary-fixed": "#e4e2dd",
+                        "surface-variant": "#e4e2e1",
+                        "on-tertiary-fixed-variant": "#474744",
+                        "secondary-fixed": "#ffdbca",
+                        "on-surface-variant": "#434840",
+                        "secondary": "#74584a",
+                        "surface-container-low": "#f6f3f2",
+                        "tertiary": "#484845",
+                        "primary-container": "#4a6741",
+                        "secondary-fixed-dim": "#e3bfad",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#496640",
+                        "on-primary-fixed-variant": "#324e2a",
+                        "tertiary-container": "#60605c",
+                        "on-secondary-container": "#795d4e",
+                        "on-secondary-fixed": "#2a170c",
+                        "on-primary-container": "#c2e4b4",
+                        "primary-fixed": "#caecbc",
+                        "tertiary-fixed-dim": "#c8c6c2",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#1b1c1c",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#5a4134"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin": "32px",
+                        "xl": "80px",
+                        "lg": "48px",
+                        "md": "24px",
+                        "sm": "12px",
+                        "base": "8px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Noto Serif"],
+                        "label-caps": ["Manrope"],
+                        "h2": ["Noto Serif"],
+                        "h1": ["Noto Serif"],
+                        "body-lg": ["Manrope"],
+                        "body-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "h3": ["24px", { "lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "h2": ["36px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "h1": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .mix-match-canvas {
+            background-image: radial-gradient(#e4e2e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Drag & Drop Styles */
+        .drag-item {
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: grab;
+        }
+
+        .drag-item:active {
+            cursor: grabbing;
+            opacity: 0.6;
+            transform: scale(0.95);
+        }
+
+        .drop-zone {
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.4);
+            border: 2px dashed #c3c8bd;
+            /* outline-variant */
+        }
+
+        .drop-zone.drag-over {
+            border-color: #334f2b;
+            /* primary */
+            background: rgba(51, 79, 43, 0.1);
+            transform: scale(1.02);
+        }
+
+        .drop-zone img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+            border-radius: 0.5rem;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .drop-zone.filled {
+            background: transparent !important;
+            border-color: transparent !important;
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+
+<body
+    class="bg-surface text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+    <!-- TopNavBar -->
+    <header class="sticky top-0 z-50 bg-stone-50/95 backdrop-blur-sm border-b border-stone-200">
+        <div class="max-w-[1280px] mx-auto px-12 h-20 flex items-center justify-between w-full">
+            <div class="text-2xl font-serif italic font-bold text-emerald-900">
+                <div class="flex items-center gap-2" style=""><img alt="LokFashion Logo"
+                        class="h-8 w-auto object-contain" src="image/logo.jpeg" style="">LokFashion</div>
+            </div>
+            <nav class="hidden md:flex items-center gap-8 font-serif text-sm tracking-tight">
+                <a class="text-stone-600 hover:text-emerald-700 transition-colors" href="home.html">Home</a>
+                <a class="text-stone-600 hover:text-emerald-700 transition-colors" href="shop.html">Shop</a>
+                <a class="text-emerald-800 border-b-2 border-emerald-800 pb-1 font-semibold" href="mixandmatch.html"
+                    style="">Mix &amp; Match</a>
+                <a class="text-stone-600 hover:text-emerald-700 transition-colors" href="ecoeducation.html"
+                    style="">Eco-Education</a>
+            </nav>
+            <div class="flex items-center gap-6">
+                <div class="relative hidden lg:block">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-stone-400"
+                        style="">search</span>
+                    <input
+                        class="pl-10 pr-4 py-2 bg-stone-100 border-none rounded-full text-sm focus:ring-1 focus:ring-primary w-64"
+                        placeholder="Search curated goods..." type="text">
+                </div>
+                <div class="flex items-center gap-4 text-emerald-800">
+                    <button class="cursor-pointer active:scale-95 transition-transform" style=""><span
+                            class="material-symbols-outlined" style="">location_on</span></button>
+                    <button class="cursor-pointer active:scale-95 transition-transform" style=""><span
+                            class="material-symbols-outlined" style="">shopping_basket</span></button>
+                    <button class="cursor-pointer active:scale-95 transition-transform" style=""><span
+                            class="material-symbols-outlined" style="">account_circle</span></button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="max-w-[1280px] mx-auto px-12 py-12">
+        <!-- Hero Section & Title -->
+        <div class="mb-12">
+            <span class="font-label-caps text-label-caps text-secondary mb-2 block uppercase tracking-widest"
+                style="">Interactive Studio</span>
+            <h1 class="font-h1 text-h1 text-on-surface mb-4" style="">Mix &amp; Match Canvas</h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl" style="">Create your ethical
+                wardrobe. Experiment with LokSeller pieces and preloved finds to build a look that respects both
+                style and the planet.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Mix & Match Canvas -->
+            <div
+                class="lg:col-span-8 bg-surface-container-low rounded-xl border border-outline-variant p-8 mix-match-canvas min-h-[750px] relative overflow-hidden">
+                <div class="absolute top-6 left-6 flex gap-3">
+                    <span
+                        class="bg-primary text-on-primary px-4 py-2 rounded-full font-label-caps text-[10px] uppercase"
+                        style="">Active Look: Custom Look</span>
+                    <button onclick="clearCanvas()"
+                        class="bg-white/80 backdrop-blur shadow-sm border border-stone-200 px-4 py-2 rounded-full font-label-caps text-[10px] uppercase hover:bg-white hover:text-red-600 transition-colors"
+                        style="">Clear All</button>
+                </div>
+                <!-- Central Canvas Area -->
+                <div class="flex flex-col items-center justify-center h-full mt-4">
+                    <!-- Layered Outfit Visualization (Drop Zones) -->
+                    <div
+                        class="relative w-full max-w-md aspect-[3/4] flex flex-col items-center justify-center py-8 gap-4">
+                        <!-- Top Piece Drop Zone -->
+                        <div class="w-56 h-56 rounded-xl drop-zone flex flex-col items-center justify-center text-stone-400 relative z-10"
+                            data-part="top">
+                            <span class="material-symbols-outlined text-4xl mb-2">checkroom</span>
+                            <span class="text-xs font-label-caps">Drop Top Here</span>
+                        </div>
+                        <!-- Bottom Piece Drop Zone -->
+                        <div class="w-48 h-64 rounded-xl drop-zone flex flex-col items-center justify-center text-stone-400 relative z-0 mt-4"
+                            data-part="bottom">
+                            <span class="material-symbols-outlined text-4xl mb-2">styler</span>
+                            <span class="text-xs font-label-caps">Drop Bottom Here</span>
+                        </div>
+                        <!-- Accessory Drop Zone -->
+                        <div class="absolute bottom-24 -right-4 w-28 h-28 rounded-xl drop-zone flex flex-col items-center justify-center text-stone-400 z-20"
+                            data-part="accessories">
+                            <span class="material-symbols-outlined text-3xl mb-1">shopping_bag</span>
+                            <span class="text-[10px] font-label-caps">Accessory</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Footer of Canvas -->
+                <div
+                    class="absolute bottom-6 left-6 right-6 flex items-center justify-between bg-white/80 backdrop-blur-sm p-4 rounded-2xl shadow-sm border border-stone-100">
+                    <div>
+                        <p class="font-label-caps text-stone-500 mb-1 text-[10px]" style="">Estimated Impact</p>
+                        <div class="flex gap-3">
+                            <div class="flex items-center gap-1 text-emerald-800">
+                                <span class="material-symbols-outlined text-[14px]" style="">water_drop</span>
+                                <span class="text-[10px] font-bold" id="waterSavedUI">0 L Saved</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-emerald-800">
+                                <span class="material-symbols-outlined text-[14px]" style="">co2</span>
+                                <span class="text-[10px] font-bold" id="co2ReducedUI">0 kg Reduced</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="text-right border-r border-stone-200 pr-4">
+                            <p class="font-label-caps text-stone-500 text-[10px]" style="">Match Score</p>
+                            <p class="font-h3 text-xl text-primary font-bold" id="matchScoreUI">0/100</p>
+                            <p class="text-[9px] font-bold text-stone-500 mt-0.5" id="matchBadgeUI">Add items! ➕</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-label-caps text-stone-500 text-[10px]" style="">Total Bundle</p>
+                            <p class="font-h3 text-xl text-primary font-bold" id="totalPriceUI">Rp 0</p>
+                        </div>
+                        <button
+                            class="bg-primary text-on-primary px-6 py-3 rounded-full font-label-caps text-[11px] hover:bg-primary-container transition-all flex items-center gap-2"
+                            style="">
+                            Beli Semua
+                            <span class="material-symbols-outlined text-[14px]" style="">shopping_cart</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Selection Side Panel -->
+            <div class="lg:col-span-4 space-y-8">
+                <!-- Wardrobe Selector -->
+                <section class="bg-white p-6 rounded-xl border border-stone-200">
+                    <h3 class="font-h3 text-h3 mb-6" style="">Selection</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <label class="font-label-caps text-stone-500 mb-3 block" style="">Tops &amp; Blazers</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <div class="drag-item aspect-square bg-stone-100 rounded border border-stone-200 overflow-hidden hover:border-primary transition-colors cursor-grab"
+                                    draggable="true" data-name="Beige Linen Blazer" data-price="120000"
+                                    data-category="top" data-water="500" data-co2="1.5">
+                                    <img class="w-full h-full object-cover pointer-events-none"
+                                        data-alt="Beige linen blazer"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYLVdGo0-rNsb4078L3CVPJjTa0O3Cy6LgxKpb4bb6blX84xaPuUTwpqWnJeBdOesUCQPFELBuoNgu46w3a2c2B29jGL_2yUTDfivyy0suVE5_67E1sWbSzis61i2w11UOXPgvYmkRP1wSmL-vpp7kgdUVigphQdNI6Iyvjxsh5-DOCvL2zYO5phxlqVNKFbdccWeq8Opn0Lpkk8yZY0z0DqVDXsCUHA4a_iR5AcOrd7KX8macTi_aUcD7FMkyBS8J9E-6QX4_Mp8"
+                                        style="">
+                                </div>
+                                <div class="drag-item aspect-square bg-stone-100 rounded border border-stone-200 overflow-hidden hover:border-primary transition-colors cursor-grab"
+                                    draggable="true" data-name="White Cotton Shirt" data-price="85000"
+                                    data-category="top" data-water="300" data-co2="0.8">
+                                    <img class="w-full h-full object-cover pointer-events-none"
+                                        data-alt="Classic white organic cotton shirt"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHVhl9W7T-7FUESYCwsBoL8cXP-Xp7wQ4bugoVqHcshmlSILSg0YsvKHNGDnMv-8O-OxzeP055MiUZUfSzNaPCo9y-p3sWw1WreD6Mj_tPpkosGZlEUbAupZRoxYhtYcKEJ9IrTlJ5qyWFIhBmWQklGg7ZJNXsWgULAO9ken_g8eXfYowVZlTjooL6k3YzFYUufj-40tbjJTXkaOAIhqDRzIAO2rLGueEEG2YgIaNzeEVf9U9sohxlRmkTcogyUmJGfzRgG0a_LDI"
+                                        style="">
+                                </div>
+                                <div class="drag-item aspect-square bg-stone-100 rounded border border-stone-200 overflow-hidden hover:border-primary transition-colors cursor-grab"
+                                    draggable="true" data-name="Cream Sweater" data-price="140000" data-category="top"
+                                    data-water="600" data-co2="2.0">
+                                    <img class="w-full h-full object-cover pointer-events-none"
+                                        data-alt="Sustainability made cream sweater"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdKAWs5Q9hJaujMk90nDbMu3d4mKfuVfPN_YmLvznE7RjaI39sDnzcN3a2jmrB1xwanei4w-7IVR2P_gTPl1Btd5R862BuaRj_emhXsSRWywvbWXPYwaS_LByU0nL6wsVoxvXXN3Jb8Udoq6fqcHadYoHy6MGDU_79LrEU3wBfq1m892eZMvSfm3qSiuRo-8qsJN7Yt-3AoVlGfOWRFmfglMhHR6cPwvmrWO4_shSxBtJlD6xc9A9XHOiRIAZjUKmiXEXyutfz95Q"
+                                        style="">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="font-label-caps text-stone-500 mb-3 block" style="">Bottoms</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <div class="drag-item aspect-square bg-stone-100 rounded border border-stone-200 overflow-hidden hover:border-primary transition-colors cursor-grab"
+                                    draggable="true" data-name="Grey Trousers" data-price="150000"
+                                    data-category="bottom" data-water="450" data-co2="1.2">
+                                    <img class="w-full h-full object-cover pointer-events-none" data-alt="Grey trousers"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGG0_NggC9MtXZ67p9S2sdp5MO4QSGeq2IH2fbv-kMn3cpTKgwroPxoVOLbyHsuwm6Es89ihuEcxSjz7hT5i4z1iD0pnS8H88orrTRc2WPxCY7pVAPyNwrDVIT3qvDj1vcqwVNkHXMeyXdcPHjDdKlbwRt1eZkRsrcRWIQEXvc12JqfCnGbUUvBpbW2cJnG_RcK1B9FyumWCxDWqRSk0hMcjnp7_rv1nyLe9FGlyJkBsQ_FlgyLE7hnpRMwbM2zEjxaTJzzzubzKc"
+                                        style="">
+                                </div>
+                                <div class="drag-item aspect-square bg-stone-100 rounded border border-stone-200 overflow-hidden hover:border-primary transition-colors cursor-grab"
+                                    draggable="true" data-name="Raw Denim Jeans" data-price="180000"
+                                    data-category="bottom" data-water="800" data-co2="3.0">
+                                    <img class="w-full h-full object-cover pointer-events-none"
+                                        data-alt="Raw denim jeans made from organic cotton"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlemYnX6UbEXojC2VXESJN83E6I8TB00DzFKQeR4j7noPoe9nya88_cz7D2Mzjs68wdLT67KW1rM5mMrSO2G4ryP1xS-TCzYAT9yP54_fNA4eElz834G1ihUPGxG_6M3LvTpdppSlOVa9LgpI9iDtYLpla3RupxtZy_um9h69_HAzNOmpJetefgfhnoBnydZNyCnOQsE--gIOiKUOIS_p3KugHjkPp-9TFO8lE02TspMKgcZz18aNF2th5DT1bD3Pn8HnGT8quTNc"
+                                        style="">
+                                </div>
+                                <div class="drag-item aspect-square bg-stone-100 rounded border border-stone-200 overflow-hidden hover:border-primary transition-colors cursor-grab"
+                                    draggable="true" data-name="Olive Midi Skirt" data-price="95000"
+                                    data-category="bottom" data-water="200" data-co2="0.6">
+                                    <img class="w-full h-full object-cover pointer-events-none"
+                                        data-alt="Linen olive midi skirt"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXZFxH-ZWhRf5LfccTaeLMLuKmhfpCYEqXckTDB84xh9PYU-TZ1hEfxQ2rZw_r7-G-yHn5g57363I5EoeMoWMA39WvKn2Ee1Y_Ug34aQj1HQQpdBmEo1y_KB6EIsOUJ-pi1fLPw6jysRnPI6DzhaTChonkMNhOJUL006jXG-qGZPRlWxVc43rNQLfgOhGP4BryV10DLSoSAXL0xLXyycPbPwvkySGpgp_Jd5GoQYKg2u7E_kgEYFRxiFA_lPpgvmDv_Pc_DF53Q34"
+                                        style="">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="font-label-caps text-stone-500 mb-3 block" style="">Accessories</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <div class="drag-item aspect-square bg-stone-100 rounded border border-stone-200 overflow-hidden hover:border-primary transition-colors cursor-grab"
+                                    draggable="true" data-name="Tan Leather Bag" data-price="120000"
+                                    data-category="accessories" data-water="250" data-co2="0.5">
+                                    <img class="w-full h-full object-cover pointer-events-none"
+                                        data-alt="Tan leather bag"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAT6mo2Oqw_ePIdKLNEdlFFU8sMuIXkeoEWqKE6ZHVLabTCPQjylW7DJDqlGb7sJbLHKr_AapMDnW1A3najKVx_K7rbq9cSWMTuf8PAoIPonC71_cKJWAqgMz0vJTCfKrUhrdv-S2xMUTVboiUUZrLB0TdTGd2lHftJ0m2E5iyfszYC3QepKHYRE2It77n1Ng_TqjFr7-uC0sO-r92T-s8jYTN7qStP7beiwR0pEocz3HXIx4PFkFsrx78XwlmURnHZaS8xLfG-8YI"
+                                        style="">
+                                </div>
+                                <div class="drag-item aspect-square bg-stone-100 rounded border border-stone-200 overflow-hidden hover:border-primary transition-colors cursor-grab"
+                                    draggable="true" data-name="Gold Hoop Earrings" data-price="55000"
+                                    data-category="accessories" data-water="0" data-co2="0.1">
+                                    <img class="w-full h-full object-cover pointer-events-none"
+                                        data-alt="Ethically sourced gold hoop earrings"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcfXViV2lmWPZsXTw6DKMj0u-Vjp64Fm_wCNc-HSIRdcRvq_pfcanGJwWD1MH7K2NAJIY0ZuSSmJdGjra8XC6ij24_95PF3ixqqihtSU3ZTbu8yBkT24xylHWhuUz2wkYz3avt9VCGWmgqdVDiRw3Yq0Kq9h4l3zwIpBMw6ubiKPJQe20YaMJoQjZBo1agt7HBXgrrGQE-utGNZn7fukitPuDgAIBHRZiFwE6s_wl6cg9OYNfjy4yLIXxPDSDjTG9xr4AMGwYkm4I"
+                                        style="">
+                                </div>
+                                <div class="drag-item aspect-square bg-stone-100 rounded border border-stone-200 overflow-hidden hover:border-primary transition-colors cursor-grab"
+                                    draggable="true" data-name="Polarized Sunglasses" data-price="90000"
+                                    data-category="accessories" data-water="10" data-co2="0.2">
+                                    <img class="w-full h-full object-cover pointer-events-none"
+                                        data-alt="Polarized sunglasses with recycled frames"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuARD9NSCQu-n2LqML-nL4NlvqyDFHTxFlh6VAv5dY1wSAVXeOkiyuQhoYO-EuvhFxrE-D7G6tVhO49-zTqUftQecWzhmr-CaU_0aCTBJW9GugBkPI5DAwd7JeJpHby53dHMnEAMTD8R-BjFjpSjgIcTkvKv2VlteEMOvVdbpILLU1SwoM0TR80JYQv_U_AZrZbBoH7gx9SnNChVPxwVUrdEI0aLTfNIxseRVQmOYLElfN8Z5jVbDTvotAnFBD4vGBY7dVf3XUcV2dI"
+                                        style="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button
+                        class="w-full mt-8 border border-secondary text-secondary py-3 rounded font-label-caps hover:bg-secondary hover:text-white transition-colors"
+                        style="">
+                        Add Custom Piece
+                    </button>
+                </section>
+                <!-- Artisan Spotlight Card -->
+                <div class="bg-secondary-container p-6 rounded-xl">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img class="w-12 h-12 rounded-full object-cover"
+                            data-alt="Portrait of a female Indonesian artisan textile maker in a sunlit workshop"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2PpqJbdd_9PoSw81W94N9FkDvJHHzZUOMrLQaYRWx43QMwxCCUDfYD1eMe9MHSHWVZzFvmB-1V0tWXVtnTXbh1Rur6QBLecp2p_P3WDJXYUmtAzj8vfulxNZllQlNrtS29TA0mIdrDJk47PRbnEKi6VZ8sZYGrKKKrV066skeXXWH85Mw8W8Kq8kBpdt5clTGPLLaIltOI3rMl5RvkfVX0j4bMoNQv0Y8Xh5lCkxoAhXA--6HR4q5JM2xby1hpZLm1UV4OeSuoQs"
+                            style="">
+                        <div>
+                            <p class="font-bold text-on-secondary-container" style="">Siti Nurbaya</p>
+                            <p class="text-xs text-on-secondary-container/80" style="">Local Maker • Verified</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-on-secondary-container mb-4 italic" style="">"The blazer in your look is
+                        crafted from hand-loomed Jogja linen, colored with natural plant dyes."</p>
+                    <a class="text-xs font-bold uppercase tracking-widest text-primary border-b border-primary pb-0.5"
+                        href="#" style="">Read Story</a>
+                </div>
+            </div>
+        </div>
+        <!-- Inspirasi Gaya Gallery -->
+        <section class="mt-24">
+            <div class="flex items-end justify-between mb-12">
+                <div>
+                    <span class="font-label-caps text-secondary mb-2 block uppercase tracking-widest" style="">Community
+                        Gallery</span>
+                    <h2 class="font-h2 text-h2" style="">Inspirasi Gaya</h2>
+                </div>
+                <button
+                    class="flex items-center gap-2 text-stone-500 hover:text-primary transition-colors font-label-caps"
+                    style="">
+                    View All Gallery
+                    <span class="material-symbols-outlined" style="">trending_flat</span>
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Gallery Item 1 -->
+                <div class="group cursor-pointer">
+                    <div class="relative aspect-[4/5] overflow-hidden rounded-lg mb-4">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            data-alt="Street style photo of a woman in a minimalist sustainable outfit against a modern stone building"
+                            src="https://tse2.mm.bing.net/th/id/OIP.epmcmkojoWh7BdfNUrf3YgHaJQ?pid=Api&amp;P=0&amp;h=180"
+                            style="">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-label-caps"
+                                style="">Weekend Casual</span>
+                        </div>
+                    </div>
+                    <p class="font-bold text-sm" style="">Outfit cocok untuk kegiatan sehari-hari</p>
+                    <p class="text-xs text-stone-500" style="">Curated by @Indra_W</p>
+                </div>
+                <!-- Gallery Item 2 -->
+                <div class="group cursor-pointer">
+                    <div class="relative aspect-[4/5] overflow-hidden rounded-lg mb-4">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            data-alt="Close-up of layers of textures: linen, wool and silk in a curated fashion flatlay"
+                            src="https://asamazam.com/wp-content/uploads/2024/06/trendy-CHIC-look.jpg" style="">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-label-caps"
+                                style="">Office Essential</span>
+                        </div>
+                    </div>
+                    <p class="font-bold text-sm" style="">Perpaduan yang bagus</p>
+                    <p class="text-xs text-stone-500" style="">Curated by @SarahEco</p>
+                </div>
+                <!-- Gallery Item 3 -->
+                <div class="group cursor-pointer">
+                    <div class="relative aspect-[4/5] overflow-hidden rounded-lg mb-4">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            data-alt="Elegantly dressed person wearing oversized vintage coat walking in a serene park"
+                            src="https://i.pinimg.com/originals/d6/e3/eb/d6e3eb2c97216621e064447aec537373.jpg" style="">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-label-caps"
+                                style="">Autumn Vibes</span>
+                        </div>
+                    </div>
+                    <p class="font-bold text-sm" style="">Simple Outfit</p>
+                    <p class="text-xs text-stone-500" style="">Curated by @LokalMaker</p>
+                </div>
+                <!-- Gallery Item 4 -->
+                <div class="group cursor-pointer">
+                    <div class="relative aspect-[4/5] overflow-hidden rounded-lg mb-4">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            data-alt="Artistic fashion shot focusing on the details of a handwoven bag and ethical jewelry"
+                            src="https://tse2.mm.bing.net/th/id/OIP.kGP4NNTNoCyaB4yUOhk8ZQHaPo?pid=Api&amp;P=0&amp;h=180"
+                            style="">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-label-caps"
+                                style="">Evening Look</span>
+                        </div>
+                    </div>
+                    <p class="font-bold text-sm" style="">Easy Trendy Outfit</p>
+                    <p class="text-xs text-stone-500" style="">Curated by @EcoMarket_Staff</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-stone-100 border-t border-stone-200 mt-24">
+        <div class="max-w-[1280px] mx-auto py-12 px-12 grid grid-cols-1 md:grid-cols-2 gap-8 w-full">
+            <div>
+                <div class="text-lg font-serif font-bold text-emerald-900 mb-4">
+                    <div class="flex items-center gap-2" style=""><img alt="LokFashion Logo"
+                            class="h-6 w-auto object-contain" src="image/logo.jpeg" style="">LokFashion</div>
+                </div>
+                <p class="text-stone-500 text-sm max-w-sm mb-6 leading-relaxed" style="">
+                    Supporting local UMKM artisans through a conscious marketplace. Every purchase contributes to a more
+                    sustainable fashion future.
+                </p>
+                <p class="font-serif text-xs uppercase tracking-widest text-emerald-900" style="">
+                    © 2026 Lokfashion preloved Local UMKM. Crafted with consciousness.
+                </p>
+            </div>
+            <div class="grid grid-cols-2 gap-8">
+                <div class="flex flex-col gap-3">
+                    <span class="font-label-caps text-[10px] text-stone-400 mb-2" style="">Company</span>
+                    <a class="font-serif text-xs uppercase tracking-widest text-stone-500 hover:text-emerald-700 transition-opacity"
+                        href="#" style="">Sustainability Report</a>
+                    <a class="font-serif text-xs uppercase tracking-widest text-stone-500 hover:text-emerald-700 transition-opacity"
+                        href="#" style="">Join as Seller</a>
+                </div>
+                <div class="flex flex-col gap-3">
+                    <span class="font-label-caps text-[10px] text-stone-400 mb-2" style="">Support</span>
+                    <a class="font-serif text-xs uppercase tracking-widest text-stone-500 hover:text-emerald-700 transition-opacity"
+                        href="#" style="">Shipping Policy</a>
+                    <a class="font-serif text-xs uppercase tracking-widest text-stone-500 hover:text-emerald-700 transition-opacity"
+                        href="#" style="">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Logic Script for Mix & Match -->
+    <script>
+        let outfitState = {
+            items: 0,
+            totalPrice: 0,
+            waterSaved: 0,
+            co2Reduced: 0,
+            score: 0
+        };
+
+        // Store data of currently dropped items by zone part
+        let currentItems = {
+            top: null,
+            bottom: null,
+            accessories: null
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Drag Start
+            document.querySelectorAll('.drag-item').forEach(item => {
+                item.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.setData('text/plain', JSON.stringify({
+                        html: item.innerHTML,
+                        name: item.dataset.name,
+                        price: parseInt(item.dataset.price),
+                        category: item.dataset.category,
+                        water: parseFloat(item.dataset.water),
+                        co2: parseFloat(item.dataset.co2)
+                    }));
+                    // Style when dragging
+                    setTimeout(() => item.classList.add('opacity-50'), 0);
+                });
+                item.addEventListener('dragend', () => {
+                    item.classList.remove('opacity-50');
+                });
+            });
+
+            // Drop Zones
+            document.querySelectorAll('.drop-zone').forEach(zone => {
+                zone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    zone.classList.add('drag-over');
+                });
+
+                zone.addEventListener('dragleave', () => {
+                    zone.classList.remove('drag-over');
+                });
+
+                zone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    zone.classList.remove('drag-over');
+
+                    const dataString = e.dataTransfer.getData('text/plain');
+                    if (!dataString) return;
+
+                    const data = JSON.parse(dataString);
+                    const part = zone.dataset.part;
+
+                    // Handle replacement logic
+                    if (currentItems[part]) {
+                        const oldItem = currentItems[part];
+                        outfitState.totalPrice -= oldItem.price;
+                        outfitState.waterSaved -= oldItem.water;
+                        outfitState.co2Reduced -= oldItem.co2;
+                    } else {
+                        outfitState.items++;
+                    }
+
+                    // Store new item
+                    currentItems[part] = data;
+
+                    // Append Image (extracting only the img tag to keep it clean)
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(data.html, 'text/html');
+                    const img = doc.querySelector('img');
+                    if (img) {
+                        // Update classes for the dropped image
+                        img.className = 'w-full h-full object-contain rounded-xl';
+                        zone.innerHTML = ''; // clear current content
+                        zone.appendChild(img);
+
+                        // Add Remove Button
+                        const removeBtn = document.createElement('button');
+                        removeBtn.innerHTML = '<span class="material-symbols-outlined text-sm" style="font-size: 16px;">close</span>';
+                        removeBtn.className = 'absolute -top-2 -right-2 bg-white text-red-500 w-7 h-7 rounded-full flex items-center justify-center shadow-md hover:bg-red-50 border border-stone-200 z-50 cursor-pointer';
+                        removeBtn.onclick = (event) => {
+                            event.stopPropagation(); // prevent triggering other events on zone
+                            removeSingleItem(part, zone);
+                        };
+                        zone.appendChild(removeBtn);
+
+                        zone.classList.add('filled');
+
+                        // Update State
+                        outfitState.totalPrice += data.price;
+                        outfitState.waterSaved += data.water;
+                        outfitState.co2Reduced += data.co2;
+
+                        updateStatsUI();
+
+                        // Particle Effect GSAP
+                        if (typeof gsap !== 'undefined') {
+                            createParticles(e.clientX, e.clientY);
+                        }
+                    }
+                });
+            });
+        });
+
+        function updateStatsUI() {
+            // Calculate score (e.g. 1 item = 33, 2 = 67, 3 = 100)
+            outfitState.score = Math.min(Math.round((outfitState.items / 3) * 100), 100);
+
+            // Update DOM
+            document.getElementById('totalPriceUI').innerText = 'Rp ' + outfitState.totalPrice.toLocaleString('id-ID');
+            document.getElementById('waterSavedUI').innerText = (outfitState.waterSaved / 1000).toFixed(1) + 'k L Saved';
+            document.getElementById('co2ReducedUI').innerText = outfitState.co2Reduced.toFixed(1) + 'kg Reduced';
+            document.getElementById('matchScoreUI').innerText = outfitState.score + '/100';
+
+            // Update Badge
+            const badgeUI = document.getElementById('matchBadgeUI');
+            if (outfitState.score >= 100) {
+                badgeUI.innerHTML = '<span class="bg-primary-container text-on-primary-container px-2 py-1 rounded">PERFECT MATCH! 🔥</span>';
+            } else if (outfitState.score >= 50) {
+                badgeUI.innerHTML = '<span class="bg-secondary-container text-on-secondary-container px-2 py-1 rounded">Good Combo! 👍</span>';
+            } else if (outfitState.score > 0) {
+                badgeUI.innerHTML = '<span class="bg-stone-200 text-stone-600 px-2 py-1 rounded">Add items! ➕</span>';
+            } else {
+                badgeUI.innerHTML = 'Add items! ➕';
+            }
+        }
+
+        function removeSingleItem(part, zone) {
+            if (currentItems[part]) {
+                const oldItem = currentItems[part];
+                outfitState.totalPrice -= oldItem.price;
+                outfitState.waterSaved -= oldItem.water;
+                outfitState.co2Reduced -= oldItem.co2;
+                outfitState.items--;
+                currentItems[part] = null;
+
+                updateStatsUI();
+
+                // Reset zone UI
+                zone.classList.remove('filled');
+                let icon = 'checkroom';
+                let label = 'Drop Top Here';
+                if (part === 'bottom') { icon = 'styler'; label = 'Drop Bottom Here'; }
+                if (part === 'accessories') { icon = 'shopping_bag'; label = 'Accessory'; }
+
+                zone.innerHTML = `
+                <span class="material-symbols-outlined text-4xl mb-2">${icon}</span>
+                <span class="text-xs font-label-caps">${label}</span>
+            `;
+            }
+        }
+
+        function clearCanvas() {
+            outfitState = { items: 0, totalPrice: 0, waterSaved: 0, co2Reduced: 0, score: 0 };
+            currentItems = { top: null, bottom: null, accessories: null };
+            updateStatsUI();
+
+            document.querySelectorAll('.drop-zone').forEach(zone => {
+                const part = zone.dataset.part;
+                zone.classList.remove('filled');
+                let icon = 'checkroom';
+                let label = 'Drop Top Here';
+                if (part === 'bottom') { icon = 'styler'; label = 'Drop Bottom Here'; }
+                if (part === 'accessories') { icon = 'shopping_bag'; label = 'Accessory'; }
+
+                zone.innerHTML = `
+                <span class="material-symbols-outlined text-4xl mb-2">${icon}</span>
+                <span class="text-xs font-label-caps">${label}</span>
+            `;
+            });
+        }
+
+        // Particle effect for drop
+        function createParticles(x, y) {
+            for (let i = 0; i < 12; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'absolute w-3 h-3 rounded-full pointer-events-none z-[100]';
+                // Alternating primary and secondary colors
+                particle.style.backgroundColor = i % 2 === 0 ? '#afd0a1' : '#334f2b';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                document.body.appendChild(particle);
+
+                gsap.to(particle, {
+                    x: (Math.random() - 0.5) * 200,
+                    y: (Math.random() - 0.5) * 200 - 50,
+                    opacity: 0,
+                    scale: 0.5,
+                    duration: 0.8 + Math.random() * 0.5,
+                    ease: "power3.out",
+                    onComplete: () => particle.remove()
+                });
+            }
+        }
+    </script>
+</body>
+
+</html>

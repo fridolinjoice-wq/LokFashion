@@ -1,0 +1,309 @@
+<!DOCTYPE html><html class="light" lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,700&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#fcf9f8",
+                    "surface": "#fcf9f8",
+                    "on-tertiary-container": "#dcdbd6",
+                    "background": "#fcf9f8",
+                    "inverse-on-surface": "#f3f0f0",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-primary": "#afd0a1",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#dcd9d9",
+                    "inverse-surface": "#303030",
+                    "primary-fixed-dim": "#afd0a1",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#eae7e7",
+                    "on-background": "#1b1c1c",
+                    "outline-variant": "#c3c8bd",
+                    "primary": "#334f2b",
+                    "surface-container": "#f0eded",
+                    "secondary-container": "#fed8c5",
+                    "error": "#ba1a1a",
+                    "surface-container-highest": "#e4e2e1",
+                    "on-tertiary-fixed": "#1b1c19",
+                    "on-tertiary": "#ffffff",
+                    "outline": "#73796f",
+                    "on-primary-fixed": "#062104",
+                    "tertiary-fixed": "#e4e2dd",
+                    "surface-variant": "#e4e2e1",
+                    "on-tertiary-fixed-variant": "#474744",
+                    "secondary-fixed": "#ffdbca",
+                    "on-surface-variant": "#434840",
+                    "secondary": "#74584a",
+                    "surface-container-low": "#f6f3f2",
+                    "tertiary": "#484845",
+                    "primary-container": "#4a6741",
+                    "secondary-fixed-dim": "#e3bfad",
+                    "error-container": "#ffdad6",
+                    "surface-tint": "#496640",
+                    "on-primary-fixed-variant": "#324e2a",
+                    "tertiary-container": "#60605c",
+                    "on-secondary-container": "#795d4e",
+                    "on-secondary-fixed": "#2a170c",
+                    "on-primary-container": "#c2e4b4",
+                    "primary-fixed": "#caecbc",
+                    "tertiary-fixed-dim": "#c8c6c2",
+                    "on-secondary": "#ffffff",
+                    "on-surface": "#1b1c1c",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#5a4134"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin": "32px",
+                    "xl": "80px",
+                    "lg": "48px",
+                    "md": "24px",
+                    "sm": "12px",
+                    "base": "8px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "h3": ["Noto Serif"],
+                    "label-caps": ["Manrope"],
+                    "h2": ["Noto Serif"],
+                    "h1": ["Noto Serif"],
+                    "body-lg": ["Manrope"],
+                    "body-md": ["Manrope"]
+            },
+            "fontSize": {
+                    "h3": ["24px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "h2": ["36px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                    "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fcf9f8;
+            color: #1b1c1c;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<nav class="bg-stone-50/95 dark:bg-stone-950/95 backdrop-blur-sm docked full-width top-0 z-50 border-b border-stone-200 dark:border-stone-800 shadow-[0_2px_10px_-3px_rgba(78,54,41,0.05)] sticky">
+<div class="max-w-[1280px] mx-auto px-12 h-20 flex items-center justify-between w-full">
+<div class="text-2xl font-serif font-bold text-emerald-900 dark:text-emerald-100 cursor-pointer active:scale-95 transition-transform" style=""><img alt="LokFashion Logo" class="h-8 w-auto inline-block align-middle mr-2 object-contain" src="image/logo.jpeg" style="">LokFashion</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-serif text-sm tracking-tight text-stone-600 dark:text-stone-400 hover:text-emerald-700 transition-colors" href="home.html">Home</a>
+<a class="font-serif text-sm tracking-tight text-stone-600 dark:text-stone-400 hover:text-emerald-700 transition-colors" href="shop.html" style="">Shop</a>
+<a class="font-serif text-sm tracking-tight text-stone-600 dark:text-stone-400 hover:text-emerald-700 transition-colors" href="mixandmatch.html" style="">Mix &amp; Match</a>
+<a class="font-serif text-sm tracking-tight text-emerald-800 dark:text-emerald-400 border-b-2 border-emerald-800 dark:border-emerald-400 pb-1 font-semibold" href="ecoeducation.html" style="">Eco-Education</a>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative flex items-center bg-stone-100/50 px-3 py-1.5 rounded-full border border-stone-200">
+<span class="material-symbols-outlined text-stone-40₀ text-[2₀px]" style="">search</span>
+<input class="bg-transparent border-none text-xs focus:ring-₀ w-32 font-body-md" placeholder="Search insights..." type="text">
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:bg-stone-100/50 p-2 rounded-full transition-all duration-200 text-stone-600" style="">location_on</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-stone-100/50 p-2 rounded-full transition-all duration-200 text-stone-600" style="">shopping_basket</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-stone-100/50 p-2 rounded-full transition-all duration-200 text-stone-600" style="">account_circle</span>
+</div>
+</div>
+</div>
+</nav>
+<main class="max-w-[1280px] mx-auto px-12 py-12 flex-grow w-full">
+<!-- Header & Hero Section -->
+<header class="mb-16">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-7">
+<span class="font-label-caps text-label-caps text-primary mb-4 block uppercase" style="">The Consciousness Journal</span>
+<h1 class="font-h1 text-h1 text-on-background mb-6" style="">Kurangi Limbah Tekstil, Mulai dari Pilihan Fashion yang Bijak</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-8" style=""><strong data-start="385" data-end="690">Industri fashion menghasilkan limbah tekstil yang terus meningkat dan berdampak pada lingkungan. Melalui edukasi dan kesadaran, produk preloved dapat menjadi solusi untuk mengurangi waste serta memperpanjang siklus pakai pakaian. Mari mulai perubahan dari pilihan fashion yang lebih bertanggung jawab.</strong></p>
+<button class="bg-primary text-on-primary px-8 py-4 font-label-caps text-label-caps hover:bg-primary-container transition-all duration-300" style="">MULAI BELAJAR</button>
+</div>
+<div class="lg:col-span-5">
+<!-- User Contribution Widget -->
+<div class="bg-secondary-container p-8 rounded-xl shadow-sm border border-outline-variant relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="font-h3 text-h3 text-on-secondary-container mb-2" style="">Kontribusi Kamu</h3>
+<p class="font-body-md text-on-secondary-container opacity-80 mb-6" style="">Dampak nyata dari pilihan belanja sadar Anda bulan ini.</p>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-caps text-label-caps text-on-secondary-container" style="">TEKSTIL TERSELAMATKAN</span>
+<span class="font-h3 text-[28px] text-primary" style="">4.2 Kg</span>
+</div>
+<div class="w-full bg-surface/50 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-3/4"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface/40 p-4 rounded-lg">
+<span class="material-symbols-outlined text-primary mb-2" style="">water_drop</span>
+<div class="text-xl font-h3 text-on-secondary-container" style="">1.2k L</div>
+<div class="font-label-caps text-[10px] text-on-secondary-container opacity-70" style="">AIR DIHEMAT</div>
+</div>
+<div class="bg-surface/40 p-4 rounded-lg">
+<span class="material-symbols-outlined text-primary mb-2" style="">co2</span>
+<div class="text-xl font-h3 text-on-secondary-container" style="">12.5 Kg</div>
+<div class="font-label-caps text-[10px] text-on-secondary-container opacity-70" style="">CO2 TERKURANGI</div>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute -right-10 -bottom-10 opacity-10">
+<span class="material-symbols-outlined text-[160px]" style="font-variation-settings: &quot;FILL&quot; 1;">eco</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Featured Articles Grid (Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-16">
+<!-- Main Featured -->
+<div class="md:col-span-8 group cursor-pointer">
+<div class="relative h-[500px] overflow-hidden rounded-lg mb-4">
+<img alt="Fashion article main image" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="aesthetic overhead shot of vintage clothes neatly folded on a weathered wooden surface with soft natural side lighting" src="https://tse4.mm.bing.net/th/id/OIP.-oQZ4646vymsSa6MNVXgnAHaE8?pid=Api&amp;P=0&amp;h=180" style="">
+<div class="absolute inset-0 bg-gradient-to-t from-stone-900/60 to-transparent"></div>
+<div class="absolute bottom-8 left-8 right-8">
+<span class="bg-emerald-100 text-emerald-800 px-3 py-1 text-[10px] font-label-caps rounded-full mb-3 inline-block" style="">TRENDING</span>
+<h2 class="font-h2 text-h2 text-white mb-4" style="">Mengapa Memilih Preloved? Lebih Dari Sekadar Gaya.</h2>
+<div class="flex items-center gap-4 text-white/80 font-body-md text-sm">
+<span class="flex items-center gap-1" style=""><span class="material-symbols-outlined text-sm" style="">schedule</span> 8 Menit Baca</span>
+<span class="flex items-center gap-1" style=""><span class="material-symbols-outlined text-sm" style="">person</span> Oleh Sarah K.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Featured 1 -->
+<div class="md:col-span-4 flex flex-col gap-6">
+<div class="group cursor-pointer">
+<div class="relative h-[220px] overflow-hidden rounded-lg mb-3">
+<img alt="Sustainable tips image" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="close-up of sustainable fabric swatches in neutral earth tones with linen and organic cotton textures" src="https://tse1.mm.bing.net/th/id/OIP.dhlnKJeH0ykrEiZXd-uG4wHaET?pid=Api&amp;P=0&amp;h=180" style="">
+</div>
+<span class="text-primary font-label-caps text-[10px] mb-1 block" style="">TIPS &amp; TRIK</span>
+<h3 class="font-h3 text-[20px] text-on-background leading-tight mb-2 group-hover:text-primary transition-colors" style="">Tips Fashion Ramah Lingkungan untuk Pemula</h3>
+<p class="font-body-md text-sm text-on-surface-variant line-clamp-2" style="">Langkah kecil yang bisa Anda lakukan mulai hari ini untuk lemari pakaian yang lebih berkelanjutan.</p>
+</div>
+<div class="group cursor-pointer">
+<div class="relative h-[220px] overflow-hidden rounded-lg mb-3">
+<img alt="Artisan story image" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="artisan hands carefully repairing a vintage denim jacket with traditional sashiko stitching techniques" src="https://cdn0-production-images-kly.akamaized.net/7hBp5OQb1SfedBbYyRXq-CxAI_M=/1200x675/smart/filters:quality(75):strip_icc():format(jpeg)/kly-media-production/medias/1530467/original/076276200_1488963107-femmesplus_fr.jpg" style="">
+</div>
+<span class="text-primary font-label-caps text-[10px] mb-1 block" style="">LokSeller STORY</span>
+<h3 class="font-h3 text-[20px] text-on-background leading-tight mb-2 group-hover:text-primary transition-colors" style="">Menghidupkan Kembali Pakaian Lama Melalui Upcycling</h3>
+<p class="font-body-md text-sm text-on-surface-variant line-clamp-2" style="">Wawancara eksklusif dengan komunitas perajin lokal yang mengubah limbah menjadi karya seni.</p>
+</div>
+</div>
+</section>
+<!-- Eco Impact Metrics Section -->
+<section class="mb-16 bg-surface-container p-12 rounded-xl">
+<div class="text-center mb-12">
+<h2 class="font-h2 text-h2 mb-4" style="">Dampak Kolektif LokFashion</h2>
+<p class="font-body-md text-on-surface-variant max-w-2xl mx-auto" style="">Bersama komunitas UMKM lokal, kita telah mengurangi beban bumi secara signifikan tahun ini.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<div class="text-center">
+<div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+<span class="material-symbols-outlined text-primary text-3xl" style="">local_laundry_service</span>
+</div>
+<div class="font-h2 text-h2 text-primary" style="">2.4jt L</div>
+<div class="font-label-caps text-xs opacity-70" style="">AIR TERHEMAT</div>
+</div>
+<div class="text-center">
+<div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+<span class="material-symbols-outlined text-primary text-3xl" style="">forest</span>
+</div>
+<div class="font-h2 text-h2 text-primary" style="">15k</div>
+<div class="font-label-caps text-xs opacity-70" style="">POHON TERTANAM</div>
+</div>
+<div class="text-center">
+<div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+<span class="material-symbols-outlined text-primary text-3xl" style="">shopping_bag</span>
+</div>
+<div class="font-h2 text-h2 text-primary" style="">450 Ton</div>
+<div class="font-label-caps text-xs opacity-70" style="">LIMBAH TEKSTIL DIKURANGI</div>
+</div>
+<div class="text-center">
+<div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+<span class="material-symbols-outlined text-primary text-3xl" style="">handshake</span>
+</div>
+<div class="font-h2 text-h2 text-primary" style="">120+</div>
+<div class="font-label-caps text-xs opacity-70" style="">UMKM(LokSeller) LOKAL TERBANTU</div>
+</div>
+</div>
+</section>
+<!-- Category Filter -->
+<div class="flex gap-4 mb-8 overflow-x-auto pb-4">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-caps text-xs whitespace-nowrap" style="">SEMUA ARTIKEL</button>
+<button class="bg-stone-100 text-stone-600 px-6 py-2 rounded-full font-label-caps text-xs hover:bg-stone-200 transition-colors whitespace-nowrap" style="">THRIFTING 101</button>
+<button class="bg-stone-100 text-stone-600 px-6 py-2 rounded-full font-label-caps text-xs hover:bg-stone-200 transition-colors whitespace-nowrap" style="">MATERIAL GUIDE</button>
+<button class="bg-stone-100 text-stone-600 px-6 py-2 rounded-full font-label-caps text-xs hover:bg-stone-200 transition-colors whitespace-nowrap" style="">DIY &amp; REPAIR</button>
+<button class="bg-stone-100 text-stone-600 px-6 py-2 rounded-full font-label-caps text-xs hover:bg-stone-200 transition-colors whitespace-nowrap" style="">LIFESTYLE SADAR</button>
+</div>
+<!-- Article List Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Article 1 -->
+<div class="flex flex-col">
+<img alt="Cotton field" class="w-full h-64 object-cover rounded-lg mb-4" data-alt="vast field of organic cotton plants at sunrise with warm soft golden light reflecting on the white fibers" src="https://tse2.mm.bing.net/th/id/OIP.SR8mzILJDW6or3w-2NNiUQHaE8?pid=Api&amp;P=0&amp;h=180" style="">
+<span class="text-secondary font-label-caps text-[10px] mb-2 uppercase tracking-widest" style="">Material Guide</span>
+<h3 class="font-h3 text-xl mb-3" style="">Fast Fashion vs Sustainable Fashion: Mana yang Lebih Baik untuk Bumi?</h3>
+<p class="font-body-md text-sm text-on-surface-variant mb-4" style="">Pelajari perbedaan fast fashion dan sustainable fashion serta dampaknya terhadap lingkungan dan masa depan industri mode.</p>
+<a class="text-primary font-label-caps text-xs flex items-center gap-2 hover:underline" href="#" style="">BACA SELENGKAPNYA <span class="material-symbols-outlined text-sm" style="">arrow_forward</span></a>
+</div>
+<!-- Article 2 -->
+<div class="flex flex-col">
+<img alt="Thrift store" class="w-full h-64 object-cover rounded-lg mb-4" data-alt="interior of a curated boutique thrift store with sunlight streaming through large windows onto organized clothing racks" src="https://tse4.mm.bing.net/th/id/OIP.BcGdabhoTTsiOy6mzptuhAHaE8?pid=Api&amp;P=0&amp;h=180" style="">
+<span class="text-secondary font-label-caps text-[10px] mb-2 uppercase tracking-widest" style="">Thrifting 101</span>
+<h3 class="font-h3 text-xl mb-3" style="">5 Cara Produk Preloved Membantu Mengurangi Limbah Tekstil</h3>
+<p class="font-body-md text-sm text-on-surface-variant mb-4" style="">Temukan bagaimana penggunaan produk preloved dapat memperpanjang umur pakaian dan mengurangi penumpukan limbah tekstil.</p>
+<a class="text-primary font-label-caps text-xs flex items-center gap-2 hover:underline" href="#" style="">BACA SELENGKAPNYA <span class="material-symbols-outlined text-sm" style="">arrow_forward</span></a>
+</div>
+<!-- Article 3 -->
+<div class="flex flex-col">
+<img alt="Sustainability" class="w-full h-64 object-cover rounded-lg mb-4" data-alt="a pair of well-worn boots next to a small green plant growing through a crack in urban concrete representing resilience" src="https://visitventuraca.com/wp-content/uploads/2024/01/53473966013_1927a5acba_k-1-1573x1000.jpg" style="">
+<span class="text-secondary font-label-caps text-[10px] mb-2 uppercase tracking-widest" style="">Lifestyle Sadar</span>
+<h3 class="font-h3 text-xl mb-3" style="">Peran Konsumen dalam Mendukung Fashion Lokal Berkelanjutan</h3>
+<p class="font-body-md text-sm text-on-surface-variant mb-4" style="">Ketahui bagaimana pilihan konsumen dapat mendorong perkembangan fashion lokal yang lebih etis dan ramah lingkungan.</p>
+<a class="text-primary font-label-caps text-xs flex items-center gap-2 hover:underline" href="#" style="">BACA SELENGKAPNYA <span class="material-symbols-outlined text-sm" style="">arrow_forward</span></a>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-stone-100 dark:bg-stone-900 w-full border-t border-stone-200 dark:border-stone-800 mt-auto">
+<div class="max-w-[1280px] mx-auto py-12 px-12 grid grid-cols-1 md:grid-cols-2 gap-8 w-full">
+<div>
+<div class="text-lg font-serif font-bold text-emerald-900 dark:text-emerald-300 mb-4"><div class="flex items-center gap-2"><img alt="LokFashion Logo" class="h-6 w-auto object-contain" src="image/logo.jpeg" style=""><span class="" style="">LokFashion</span></div></div>
+<p class="font-serif text-xs text-stone-500 dark:text-stone-400 max-w-sm mb-6" style="">Mendukung UMKM lokal dengan kurasi produk berkelanjutan yang menghargai manusia dan planet bumi.</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-3">
+<a class="font-serif text-xs uppercase tracking-widest text-stone-500 dark:text-stone-400 hover:text-emerald-700 transition-opacity" href="#" style=""><br></a>
+<a class="font-serif text-xs uppercase tracking-widest text-stone-500 dark:text-stone-400 hover:text-emerald-700 transition-opacity" href="#" style=""><br></a>
+</div>
+<div class="flex flex-col gap-3">
+<a class="font-serif text-xs uppercase tracking-widest text-stone-500 dark:text-stone-400 hover:text-emerald-700 transition-opacity" href="#" style="">© 2026 LokFashion Preloved Local UMKM. Crafted with consciousness.</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- FAB (Suppressed on Education page as per UX Goal, but added contextually for article submission if needed) -->
+<!-- Not rendered based on "Contextual FAB Suppression" rule for Detail/Educational screens -->
+</body></html>

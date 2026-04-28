@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;600;700&amp;family=Manrope:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#324e2a",
+                    "surface-container-high": "#eae7e7",
+                    "primary-fixed": "#caecbc",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed-dim": "#afd0a1",
+                    "error": "#ba1a1a",
+                    "outline": "#73796f",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#c2e4b4",
+                    "background": "#fcf9f8",
+                    "on-tertiary-fixed-variant": "#474744",
+                    "surface-container-low": "#f6f3f2",
+                    "on-background": "#1b1c1c",
+                    "on-primary-fixed": "#062104",
+                    "inverse-surface": "#303030",
+                    "secondary-container": "#fed8c5",
+                    "primary": "#334f2b",
+                    "surface-bright": "#fcf9f8",
+                    "tertiary-fixed-dim": "#c8c6c2",
+                    "surface-container": "#f0eded",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#e4e2e1",
+                    "on-secondary-fixed": "#2a170c",
+                    "primary-container": "#4a6741",
+                    "surface-tint": "#496640",
+                    "on-secondary-fixed-variant": "#5a4134",
+                    "surface-variant": "#e4e2e1",
+                    "secondary-fixed-dim": "#e3bfad",
+                    "on-tertiary-fixed": "#1b1c19",
+                    "on-tertiary-container": "#dcdbd6",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#1b1c1c",
+                    "on-surface-variant": "#434840",
+                    "tertiary-fixed": "#e4e2dd",
+                    "tertiary": "#484845",
+                    "outline-variant": "#c3c8bd",
+                    "tertiary-container": "#60605c",
+                    "secondary": "#74584a",
+                    "on-secondary-container": "#795d4e",
+                    "error-container": "#ffdad6",
+                    "inverse-primary": "#afd0a1",
+                    "inverse-on-surface": "#f3f0f0",
+                    "surface": "#fcf9f8",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin": "32px",
+                    "lg": "48px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "xl": "80px",
+                    "xs": "4px",
+                    "sm": "12px",
+                    "md": "24px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Manrope"],
+                    "h1": ["Noto Serif"],
+                    "h3": ["Noto Serif"],
+                    "body-md": ["Manrope"],
+                    "body-lg": ["Manrope"],
+                    "h2": ["Noto Serif"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "h3": ["24px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "h2": ["36px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="bg-[#F9F7F2] dark:bg-[#1A1A1A] docked full-width top-0 border-b border-stone-200 dark:border-stone-800 z-50 sticky">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-[1280px] mx-auto">
+<div class="flex items-center gap-4">
+<img alt="LokFashion Logo" class="h-8 w-auto" data-alt="Minimalist logo for LokFashion featuring an abstract leaf and needle motif in sage green and earthy brown" src="image/logo.jpeg"/>
+<span class="text-2xl font-serif font-bold tracking-tight text-[#4A6741] dark:text-[#8AA682] font-h2">LokFashion</span>
+</div>
+<nav class="hidden md:flex gap-8">
+<a class="text-stone-500 hover:text-[#4A6741] transition-colors font-label-caps text-label-caps" href="#">Shop</a>
+<a class="text-stone-500 hover:text-[#4A6741] transition-colors font-label-caps text-label-caps" href="#">LokSeller</a>
+<a class="text-stone-500 hover:text-[#4A6741] transition-colors font-label-caps text-label-caps" href="#">Our Impact</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-stone-500 hover:bg-stone-100 p-2 rounded-full transition-all duration-200 scale-95 active:opacity-80">shopping_bag</button>
+<button class="material-symbols-outlined text-stone-500 hover:bg-stone-100 p-2 rounded-full transition-all duration-200 scale-95 active:opacity-80">person</button>
+</div>
+</div>
+</header>
+<main class="max-w-[1280px] mx-auto px-6 py-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Left Column: Checkout Form -->
+<div class="lg:col-span-7 space-y-xl">
+<!-- Back Button & Header -->
+<div class="space-y-sm">
+<a href="detailproduk.html" class="flex items-center gap-2 text-stone-500 hover:text-primary transition-colors group">
+    <span class="material-symbols-outlined text-[18px] group-hover:-translate-x-1 transition-transform">
+        arrow_back
+    </span>
+    <span class="font-label-caps text-label-caps">Kembali ke detail</span>
+</a>
+<h1 class="font-h1 text-h2 text-primary">Checkout Pesanan</h1>
+</div>
+<!-- Section: Data Pembeli -->
+<section class="space-y-md">
+<h2 class="font-h3 text-h3 flex items-center gap-3">
+<span class="text-primary-container font-bold">01</span>
+                        Informasi Pengiriman
+                    </h2>
+<div class="space-y-base grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="flex flex-col gap-xs md:col-span-2">
+<label class="font-label-caps text-label-caps text-outline">Nama Lengkap</label>
+<input class="border-b border-stone-200 bg-transparent py-2 focus:border-primary focus:ring-0 transition-colors placeholder:text-stone-300" placeholder="Masukkan nama lengkap" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-outline">Nomor HP</label>
+<input class="border-b border-stone-200 bg-transparent py-2 focus:border-primary focus:ring-0 transition-colors placeholder:text-stone-300" placeholder="0812xxxx" type="tel"/>
+</div>
+<div class="flex flex-col gap-xs md:col-span-2">
+<label class="font-label-caps text-label-caps text-outline">Alamat</label>
+<textarea class="border-b border-stone-200 bg-transparent py-2 focus:border-primary focus:ring-0 transition-colors placeholder:text-stone-300 resize-none" placeholder="Detail alamat rumah/kantor" rows="2"></textarea>
+</div>
+</div>
+</section>
+<!-- Section: Pengiriman -->
+<section class="space-y-md">
+<h2 class="font-h3 text-h3 flex items-center gap-3">
+<span class="text-primary-container font-bold">02</span>
+                        Metode Pengiriman
+                    </h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- JNE -->
+<label class="relative border border-stone-200 p-md rounded-lg cursor-pointer hover:border-primary-container transition-all group has-[:checked]:border-primary-container has-[:checked]:bg-surface-container-low">
+<input checked="" class="sr-only peer" name="shipping" type="radio" value="jne"/>
+<div class="flex flex-col gap-2">
+<span class="font-bold text-primary">JNE</span>
+<span class="text-sm text-stone-500 italic">2-3 Hari</span>
+<span class="font-label-caps text-label-caps mt-2">Rp 12.000</span>
+</div>
+<div class="absolute top-4 right-4 text-primary opacity-0 peer-checked:opacity-100">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</label>
+<!-- J&T -->
+<label class="relative border border-stone-200 p-md rounded-lg cursor-pointer hover:border-primary-container transition-all group has-[:checked]:border-primary-container has-[:checked]:bg-surface-container-low">
+<input class="sr-only peer" name="shipping" type="radio" value="jnt"/>
+<div class="flex flex-col gap-2">
+<span class="font-bold text-primary">J&amp;T</span>
+<span class="text-sm text-stone-500 italic">1-2 Hari</span>
+<span class="font-label-caps text-label-caps mt-2">Rp 15.000</span>
+</div>
+<div class="absolute top-4 right-4 text-primary opacity-0 peer-checked:opacity-100">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</label>
+<!-- Sicepat -->
+<label class="relative border border-stone-200 p-md rounded-lg cursor-pointer hover:border-primary-container transition-all group has-[:checked]:border-primary-container has-[:checked]:bg-surface-container-low">
+<input class="sr-only peer" name="shipping" type="radio" value="sicepat"/>
+<div class="flex flex-col gap-2">
+<span class="font-bold text-primary">Sicepat</span>
+<span class="text-sm text-stone-500 italic">3-4 Hari</span>
+<span class="font-label-caps text-label-caps mt-2">Rp 10.000</span>
+</div>
+<div class="absolute top-4 right-4 text-primary opacity-0 peer-checked:opacity-100">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</label>
+</div>
+</section>
+<!-- Eco Impact Note -->
+<div class="p-md bg-on-primary-container/10 rounded-xl flex gap-md items-start">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">eco</span>
+<div>
+<p class="font-bold text-primary-container text-sm">Pilihan Berkelanjutan</p>
+<p class="text-sm text-stone-600">Pesanan Anda akan dikemas menggunakan material biodegradable tanpa plastik tambahan.</p>
+</div>
+</div>
+</div>
+<!-- Right Column: Order Summary -->
+<aside class="lg:col-span-5">
+<div class="bg-surface-container-low p-lg rounded-xl sticky top-32 border border-stone-100 shadow-[0_4px_20px_rgba(78,54,41,0.03)]">
+<h3 class="font-h3 text-h3 mb-md">Ringkasan Pesanan</h3>
+<!-- Product Item -->
+<div class="flex gap-md pb-md border-b border-stone-200 mb-md">
+<div class="w-24 h-24 bg-stone-200 rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Kaos Cowok" class="w-full h-full object-cover" data-alt="High-quality studio shot of a minimalist sage green organic cotton t-shirt neatly folded on a neutral textured surface" src="https://down-id.img.susercontent.com/file/id-11134207-7ra0r-mb3lnsabiivyd4"/>
+</div>
+<div class="flex flex-col justify-between py-1">
+<div>
+<h4 class="font-body-lg text-body-lg font-bold text-primary">Kaos Cowok</h4>
+<p class="text-sm text-stone-500">Warna: Earthy Green</p>
+<p class="text-sm text-stone-500">Ukuran: L</p>
+</div>
+<p class="font-label-caps text-label-caps text-primary">Rp 35.000</p>
+</div>
+</div>
+<!-- Payment Breakdown -->
+<div class="space-y-sm mb-lg">
+<div class="flex justify-between items-center text-body-md text-stone-600">
+<span>Subtotal Produk</span>
+<span>Rp 35.000</span>
+</div>
+<div class="flex justify-between items-center text-body-md text-stone-600">
+<span>Biaya Pengiriman</span>
+<span>Rp 12.000</span>
+</div>
+<div class="flex justify-between items-center text-body-md text-stone-600">
+<span>Biaya Layanan</span>
+<span>Rp 1.000</span>
+</div>
+<div class="pt-sm border-t border-stone-200 mt-sm flex justify-between items-center">
+<span class="font-h3 text-body-lg font-bold text-primary">Total Pembayaran</span>
+<span class="font-h3 text-h3 text-primary font-bold">Rp 48.000</span>
+</div>
+</div>
+<!-- Buttons -->
+<div class="space-y-sm">
+<button class="w-full bg-primary-container text-on-primary py-4 rounded-full font-h3 text-body-lg hover:bg-on-primary-fixed-variant transition-all duration-200 shadow-lg shadow-primary-container/20 scale-100 active:scale-95">
+                            Bayar Sekarang
+                        </button>
+<button class="w-full bg-transparent border border-secondary text-secondary py-3 rounded-full font-label-caps text-label-caps hover:bg-secondary/5 transition-all duration-200">
+                            Simpan ke Wishlist
+                        </button>
+</div>
+<!-- Trust Signals -->
+<div class="mt-md flex justify-center gap-md grayscale opacity-50">
+<span class="material-symbols-outlined text-[32px]">verified_user</span>
+<span class="material-symbols-outlined text-[32px]">lock</span>
+<span class="material-symbols-outlined text-[32px]">payments</span>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center py-3 px-4 bg-[#F9F7F2] dark:bg-[#1A1A1A] border-t border-stone-200 dark:border-stone-800 shadow-[0_-2px_10px_rgba(78,54,41,0.05)] z-50">
+<div class="flex flex-col items-center justify-center text-stone-400 hover:text-[#4A6741] transition-transform duration-200 ease-in-out">
+<span class="material-symbols-outlined">home</span>
+<span class="font-serif text-[10px] uppercase tracking-widest mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-stone-400 hover:text-[#4A6741] transition-transform duration-200 ease-in-out">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-serif text-[10px] uppercase tracking-widest mt-1">Discover</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#4A6741] font-bold transition-transform duration-200 ease-in-out">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="font-serif text-[10px] uppercase tracking-widest mt-1">Orders</span>
+</div>
+<div class="flex flex-col items-center justify-center text-stone-400 hover:text-[#4A6741] transition-transform duration-200 ease-in-out">
+<span class="material-symbols-outlined">person</span>
+<span class="font-serif text-[10px] uppercase tracking-widest mt-1">Profile</span>
+</div>
+</nav>
+<!-- Footer Space for Mobile Nav -->
+<div class="h-20 md:hidden"></div>
+</body></html>

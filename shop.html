@@ -1,0 +1,336 @@
+<!DOCTYPE html><html class="light" lang="en" style="width: 1280px; height: 1734px; overflow: auto; position: relative;"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>EcoMarket | LokFashion Catalog</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,500;0,600;1,700&amp;family=Manrope:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet"href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0" />
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-bright": "#fcf9f8",
+                "surface": "#fcf9f8",
+                "on-tertiary-container": "#dcdbd6",
+                "background": "#fcf9f8",
+                "inverse-on-surface": "#f3f0f0",
+                "surface-container-lowest": "#ffffff",
+                "inverse-primary": "#afd0a1",
+                "on-error": "#ffffff",
+                "surface-dim": "#dcd9d9",
+                "inverse-surface": "#303030",
+                "primary-fixed-dim": "#afd0a1",
+                "on-primary": "#ffffff",
+                "surface-container-high": "#eae7e7",
+                "on-background": "#1b1c1c",
+                "outline-variant": "#c3c8bd",
+                "primary": "#334f2b",
+                "surface-container": "#f0eded",
+                "secondary-container": "#fed8c5",
+                "error": "#ba1a1a",
+                "surface-container-highest": "#e4e2e1",
+                "on-tertiary-fixed": "#1b1c19",
+                "on-tertiary": "#ffffff",
+                "outline": "#73796f",
+                "on-primary-fixed": "#062104",
+                "tertiary-fixed": "#e4e2dd",
+                "surface-variant": "#e4e2e1",
+                "on-tertiary-fixed-variant": "#474744",
+                "secondary-fixed": "#ffdbca",
+                "on-surface-variant": "#434840",
+                "secondary": "#74584a",
+                "surface-container-low": "#f6f3f2",
+                "tertiary": "#484845",
+                "primary-container": "#4a6741",
+                "secondary-fixed-dim": "#e3bfad",
+                "error-container": "#ffdad6",
+                "surface-tint": "#496640",
+                "on-primary-fixed-variant": "#324e2a",
+                "tertiary-container": "#60605c",
+                "on-secondary-container": "#795d4e",
+                "on-secondary-fixed": "#2a170c",
+                "on-primary-container": "#c2e4b4",
+                "primary-fixed": "#caecbc",
+                "tertiary-fixed-dim": "#c8c6c2",
+                "on-secondary": "#ffffff",
+                "on-surface": "#1b1c1c",
+                "on-error-container": "#93000a",
+                "on-secondary-fixed-variant": "#5a4134"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "gutter": "24px",
+                "margin": "32px",
+                "xl": "80px",
+                "lg": "48px",
+                "md": "24px",
+                "sm": "12px",
+                "base": "8px",
+                "xs": "4px"
+            },
+            "fontFamily": {
+                "h3": ["Noto Serif"],
+                "label-caps": ["Manrope"],
+                "h2": ["Noto Serif"],
+                "h1": ["Noto Serif"],
+                "body-lg": ["Manrope"],
+                "body-md": ["Manrope"]
+            },
+            "fontSize": {
+                "h3": ["24px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500"}],
+                "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                "h2": ["36px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fcf9f8;
+            color: #1b1c1c;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+<header class="bg-stone-50/95 backdrop-blur-sm fixed top-0 z-50 w-full border-b border-stone-200">
+<div class="max-w-[1280px] mx-auto px-12 h-20 flex items-center justify-between w-full">
+<div class="text-2xl font-serif italic font-bold text-emerald-900" style=""><div class="flex items-center gap-2"><img alt="LokFashion Logo" class="h-8 w-auto object-contain" src="image/logo.jpeg" style="display: inline-block; vertical-align: middle;"><span class="" style="">LokFashion</span></div></div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-serif text-sm tracking-tight text-stone-600 hover:text-emerald-700 transition-colors" href="home.html">Home</a>
+<a class="font-serif text-sm tracking-tight text-emerald-800 border-b-2 border-emerald-800 pb-1 font-semibold" href="shop.html" style="">Shop</a>
+<a class="font-serif text-sm tracking-tight text-stone-600 hover:text-emerald-700 transition-colors" href="mixandmatch.html" style="">Mix &amp; Match</a>
+<a class="font-serif text-sm tracking-tight text-stone-600 hover:text-emerald-700 transition-colors" href="ecoeducation.html" style="">Eco-Education</a>
+</nav>
+<div class="flex items-center gap-6">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-sm" style="">search</span>
+<input class="pl-10 pr-4 py-2 bg-stone-100 border-none rounded-full text-xs font-body-md focus:ring-1 focus:ring-emerald-800 w-64" placeholder="Search curated preloved..." type="text">
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-emerald-800 cursor-pointer active:scale-95 transition-transform" data-icon="location_on" style="">location_on</span>
+<span class="material-symbols-outlined text-emerald-800 cursor-pointer active:scale-95 transition-transform" data-icon="shopping_basket" style="">shopping_basket</span>
+<span class="material-symbols-outlined text-emerald-800 cursor-pointer active:scale-95 transition-transform" data-icon="account_circle" style="">account_circle</span>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow pt-20 flex max-w-[1280px] mx-auto w-full">
+<aside class="w-64 fixed h-[calc(100vh-80px)] overflow-y-auto border-r border-stone-200 bg-stone-50 py-12 px-8 hidden md:block">
+<div class="space-y-10">
+<section>
+<h4 class="font-label-caps text-label-caps text-stone-400 mb-6 uppercase tracking-widest" style="">Category</h4>
+<div class="flex flex-col gap-3">
+<label class="flex items-center gap-3 cursor-pointer group" style="">
+<input class="rounded border-stone-300 text-emerald-800 focus:ring-emerald-800" type="checkbox">
+<span class="font-body-md text-sm text-stone-600 group-hover:text-emerald-800 transition-colors" style="">Outerwear</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group" style="">
+<input checked="" class="rounded border-stone-300 text-emerald-800 focus:ring-emerald-800" type="checkbox">
+<span class="font-body-md text-sm text-emerald-800 font-semibold" style="">Vintage Denim</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group" style="">
+<input class="rounded border-stone-300 text-emerald-800 focus:ring-emerald-800" type="checkbox">
+<span class="font-body-md text-sm text-stone-600 group-hover:text-emerald-800 transition-colors" style="">Artisan Knits</span>
+</label>
+</div>
+</section>
+<section>
+<h4 class="font-label-caps text-label-caps text-stone-400 mb-6 uppercase tracking-widest" style="">Price (IDR)</h4>
+<div class="flex flex-col gap-4">
+<input class="w-full accent-emerald-800 h-1 bg-stone-200 rounded-lg appearance-none cursor-pointer" type="range">
+<div class="flex justify-between text-[10px] font-label-caps text-stone-500">
+<span class="" style="">Rp 50k</span>
+<span class="" style="">Rp 2.500k</span>
+</div>
+</div>
+</section>
+<section>
+<h4 class="font-label-caps text-label-caps text-stone-400 mb-6 uppercase tracking-widest" style="">Location</h4>
+<div class="flex flex-wrap gap-2">
+<button class="px-3 py-1 bg-stone-200 rounded-full text-[10px] font-label-caps text-stone-600 hover:bg-emerald-50 hover:text-emerald-800 transition-all" style="">JAKARTA</button>
+<button class="px-3 py-1 bg-emerald-800 rounded-full text-[10px] font-label-caps text-white" style="">MAKASSAR</button>
+<button class="px-3 py-1 bg-stone-200 rounded-full text-[10px] font-label-caps text-stone-600 hover:bg-emerald-50 hover:text-emerald-800 transition-all" style="">BANDUNG</button>
+<button class="px-3 py-1 bg-stone-200 rounded-full text-[10px] font-label-caps text-stone-600 hover:bg-emerald-50 hover:text-emerald-800 transition-all" style="">SURABAYA</button>
+</div>
+</section>
+<section>
+<h4 class="font-label-caps text-label-caps text-stone-400 mb-6 uppercase tracking-widest" style="">Size</h4>
+<div class="grid grid-cols-4 gap-2">
+<button class="aspect-square flex items-center justify-center border border-stone-200 rounded text-xs font-body-md hover:border-emerald-800 transition-colors" style="">XS</button>
+<button class="aspect-square flex items-center justify-center border border-emerald-800 bg-emerald-50 rounded text-xs font-body-md text-emerald-800 font-bold" style="">S</button>
+<button class="aspect-square flex items-center justify-center border border-stone-200 rounded text-xs font-body-md hover:border-emerald-800 transition-colors" style="">M</button>
+<button class="aspect-square flex items-center justify-center border border-stone-200 rounded text-xs font-body-md hover:border-emerald-800 transition-colors" style="">L</button>
+</div>
+</section>
+</div>
+</aside>
+<section class="flex-grow md:ml-64 p-12">
+<div class="mb-12 flex justify-between items-end">
+<div>
+<h1 class="font-h1 text-h2 text-emerald-900 mb-2" style="">LokFashion Preloved</h1>
+<p class="font-body-md text-stone-500 max-w-lg" style="">Discover ethical, high-quality artisanal pieces from verified local sellers across the archipelago.</p>
+</div>
+<div class="text-right">
+<span class="font-label-caps text-[10px] text-stone-400" style="">SHOWING 24 OF 142 ITEMS</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12">
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] bg-stone-200 mb-4 overflow-hidden rounded-lg">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Close-up of a vintage beige trench coat with tortoise buttons hanging on a minimalist wooden rail with soft natural light" src="https://img08.shop-pro.jp/PA01204/020/product/171142350.jpg?cmsp_timestamp=20221026190727" style="">
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full w-8 h-8 flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-emerald-800" data-weight="fill" style="font-variation-settings: &quot;FILL&quot; 1;">eco</span>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="px-2 py-1 bg-emerald-800/10 backdrop-blur-md text-emerald-900 font-label-caps text-[9px] rounded-full" style="">LIKE NEW</span>
+</div>
+</div>
+<div class="space-y-1">
+<h3 class="font-h3 text-lg text-emerald-900 group-hover:text-emerald-700 transition-colors" style="">Vintage Gabardine Trench</h3>
+<p class="font-body-md text-stone-400 text-sm flex items-center gap-1 mb-2" style="">
+<span class="material-symbols-outlined text-[14px]" style="">person</span> 
+                            Artisan: Sarah M. • Makassar
+                        </p><div class="flex items-center gap-1 mb-1"><span class="material-symbols-outlined text-[14px] text-amber-500" style="font-variation-settings: &quot;FILL&quot; 1;">star</span><span class="font-label-caps text-[11px] text-stone-500" style="">4.5/5</span></div>
+<p class="font-h3 text-emerald-800" style="">Rp 100.000</p>
+</div>
+</div>
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] bg-stone-200 mb-4 overflow-hidden rounded-lg">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Classic weathered leather jacket with silver hardware lying on a rustic concrete floor with dramatic lighting" src="https://res.cloudinary.com/dcaptnlz3/image/upload/c_crop,h_4032,w_2688,x_168,y_0/c_fill,f_webp,h_900,q_auto:best,w_600/vzw991kn3ldz65rz1c8xcldg8ait" style="">
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full w-8 h-8 flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-emerald-800" data-weight="fill" style="font-variation-settings: &quot;FILL&quot; 1;">eco</span>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="px-2 py-1 bg-emerald-800/10 backdrop-blur-md text-emerald-900 font-label-caps text-[9px] rounded-full" style="">LIKE NEW</span>
+</div>
+</div>
+<div class="space-y-1">
+<h3 class="font-h3 text-lg text-emerald-900 group-hover:text-emerald-700 transition-colors" style="">Heritage Biker Jacket</h3>
+<p class="font-body-md text-stone-400 text-sm flex items-center gap-1 mb-2" style="">
+<span class="material-symbols-outlined text-[14px]" style="">person</span> 
+                            Artisan: Studio 04 • Bandung
+                        </p><div class="flex items-center gap-1 mb-1"><span class="material-symbols-outlined text-[14px] text-amber-500" style="font-variation-settings: &quot;FILL&quot; 1;">star</span><span class="font-label-caps text-[11px] text-stone-500" style="">4.9/5</span></div>
+<p class="font-h3 text-emerald-800" style="">Rp 122.000</p>
+</div>
+</div>
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] bg-stone-200 mb-4 overflow-hidden rounded-lg">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Pair of straight leg raw denim jeans neatly draped over an industrial concrete block with warm studio lighting" src="https://tse3.mm.bing.net/th/id/OIP.lnP4tUJ9jgr4xmHts4V02QHaHa?pid=Api&amp;P=0&amp;h=180" style="">
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full w-8 h-8 flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-emerald-800" data-weight="fill" style="font-variation-settings: &quot;FILL&quot; 1;">eco</span>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="px-2 py-1 bg-emerald-800/10 backdrop-blur-md text-emerald-900 font-label-caps text-[9px] rounded-full" style="">LIKE NEW</span>
+</div>
+</div>
+<div class="space-y-1">
+<h3 class="font-h3 text-lg text-emerald-900 group-hover:text-emerald-700 transition-colors" style="">Raw Selvedge Denim</h3>
+<p class="font-body-md text-stone-400 text-sm flex items-center gap-1 mb-2" style="">
+<span class="material-symbols-outlined text-[14px]" style="">person</span> 
+                            Artisan: Rahmat • Makassar
+                        </p><div class="flex items-center gap-1 mb-1"><span class="material-symbols-outlined text-[14px] text-amber-500" style="font-variation-settings: &quot;FILL&quot; 1;">star</span><span class="font-label-caps text-[11px] text-stone-500" style="">4.7/5</span></div>
+<p class="font-h3 text-emerald-800" style="">Rp 90.000</p>
+</div>
+</div>
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] bg-stone-200 mb-4 overflow-hidden rounded-lg">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="White organic cotton hoodie detail with high quality stitching on a light grey background with soft diffused lighting" src="https://www.flyingdodoclothing.co.uk/cdn/shop/products/1-mens-organic-cotton-heavyweight-hoodie-granite-flying-dodo-clothing-cornwall_1024x1024.jpg?v=1527182963" style="">
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full w-8 h-8 flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-emerald-800" data-weight="fill" style="font-variation-settings: &quot;FILL&quot; 1;">eco</span>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="px-2 py-1 bg-stone-800/10 backdrop-blur-md text-stone-800 font-label-caps text-[9px] rounded-full" style="">GOOD CONDITION</span>
+</div>
+</div>
+<div class="space-y-1">
+<h3 class="font-h3 text-lg text-emerald-900 group-hover:text-emerald-700 transition-colors" style="">Heavyweight Organic Hoodie</h3>
+<p class="font-body-md text-stone-400 text-sm flex items-center gap-1 mb-2" style="">
+<span class="material-symbols-outlined text-[14px]" style="">person</span> 
+                            Artisan: Dian S. • Surabaya
+                        </p><div class="flex items-center gap-1 mb-1"><span class="material-symbols-outlined text-[14px] text-amber-500" style="font-variation-settings: &quot;FILL&quot; 1;">star</span><span class="font-label-caps text-[11px] text-stone-500" style="">4.6/5</span></div>
+<p class="font-h3 text-emerald-800" style="">Rp 85.000</p>
+</div>
+</div>
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] bg-stone-200 mb-4 overflow-hidden rounded-lg">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A textured beige wool sweater with intricate cable knit patterns placed on a rustic wooden bench with cozy warm light" src="https://di2ponv0v5otw.cloudfront.net/posts/2024/12/21/67672d930c0a3f91113f96e0/m_67672dede825d1b5742efd6b.jpg" style="">
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full w-8 h-8 flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-emerald-800" data-weight="fill" style="font-variation-settings: &quot;FILL&quot; 1;">eco</span>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="px-2 py-1 bg-emerald-800/10 backdrop-blur-md text-emerald-900 font-label-caps text-[9px] rounded-full" style="">LIKE NEW</span>
+</div>
+</div>
+<div class="space-y-1">
+<h3 class="font-h3 text-lg text-emerald-900 group-hover:text-emerald-700 transition-colors" style="">Artisan Cable Knit Sweater</h3>
+<p class="font-body-md text-stone-400 text-sm flex items-center gap-1 mb-2" style="">
+<span class="material-symbols-outlined text-[14px]" style="">person</span> 
+                            Artisan: CraftHouse • Malang
+                        </p><div class="flex items-center gap-1 mb-1"><span class="material-symbols-outlined text-[14px] text-amber-500" style="font-variation-settings: &quot;FILL&quot; 1;">star</span><span class="font-label-caps text-[11px] text-stone-500" style="">4.8/5</span></div>
+<p class="font-h3 text-emerald-800" style="">Rp 69.000</p>
+</div>
+</div>
+<a href="detailproduk.html" class="block">
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] bg-stone-200 mb-4 overflow-hidden rounded-lg">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Minimalist black textured cotton t-shirt neatly folded on a raw linen fabric background with soft morning shadows" src="https://down-id.img.susercontent.com/file/id-11134207-7ra0r-mb3lnsabiivyd4" style="">
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full w-8 h-8 flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-emerald-800" data-weight="fill" style="font-variation-settings: &quot;FILL&quot; 1;">eco</span>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="px-2 py-1 bg-stone-800/10 backdrop-blur-md text-stone-800 font-label-caps text-[9px] rounded-full" style="">GOOD CONDITION</span>
+</div>
+</div>
+<div class="space-y-1">
+<h3 class="font-h3 text-lg text-emerald-900 group-hover:text-emerald-700 transition-colors" style="">Kaos Cowo</h3>
+<p class="font-body-md text-stone-400 text-sm flex items-center gap-1 mb-2" style="">
+<span class="material-symbols-outlined text-[14px]" style="">person</span> 
+                            LokSeller: kicaumania.preloved • Makassar
+                        </p><div class="flex items-center gap-1 mb-1"><span class="material-symbols-outlined text-[14px] text-amber-500" style="font-variation-settings: &quot;FILL&quot; 1;">star</span><span class="font-label-caps text-[11px] text-stone-500" style="">4.8/5</span></div>
+<p class="font-h3 text-emerald-800" style="">Rp 35.000</p>
+</div>
+</div>
+</a>
+<div class="mt-24 mb-12 flex justify-center">
+<button class="px-8 py-3 border border-emerald-800 text-emerald-800 font-serif text-sm tracking-widest uppercase hover:bg-emerald-800 hover:text-white transition-all duration-300" style="">Load More Treasures</button>
+</div>
+</section>
+</main>
+<footer class="bg-stone-100 dark:bg-stone-900 w-full border-t border-stone-200 mt-auto">
+<div class="max-w-[1280px] mx-auto py-12 px-12 grid grid-cols-1 md:grid-cols-2 gap-8 w-full">
+<div class="space-y-4">
+<h2 class="text-lg font-serif font-bold text-emerald-900 uppercase tracking-widest" style="">LokFashion</h2>
+<p class="font-serif text-xs uppercase tracking-widest text-stone-500" style="">© 2026 LokFashion UMKM. CRAFTED WITH CONSCIOUSNESS.</p>
+<div class="flex gap-6 mt-6">
+<span class="material-symbols-outlined text-stone-400 hover:text-emerald-800 cursor-pointer" style="">social_leaderboard</span>
+<span class="material-symbols-outlined text-stone-400 hover:text-emerald-800 cursor-pointer" style="">photo_camera</span>
+<span class="material-symbols-outlined text-stone-400 hover:text-emerald-800 cursor-pointer" style="">public</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<ul class="space-y-2">
+<li class="" style=""><a class="font-serif text-xs uppercase tracking-widest text-stone-500 hover:text-emerald-700" href="#" style="">Sustainability Report</a></li>
+<li class="" style=""><a class="font-serif text-xs uppercase tracking-widest text-stone-500 hover:text-emerald-700" href="#" style="">Join as Seller</a></li>
+</ul>
+<ul class="space-y-2">
+<li class="" style=""><a class="font-serif text-xs uppercase tracking-widest text-stone-500 hover:text-emerald-700" href="#" style="">Shipping Policy</a></li>
+<li class="" style=""><a class="font-serif text-xs uppercase tracking-widest text-stone-500 hover:text-emerald-700" href="#" style="">Contact Us</a></li>
+</ul>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>LokFashion Seller Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #fcf9f8;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#fcf9f8",
+                        "surface": "#fcf9f8",
+                        "on-tertiary-container": "#dcdbd6",
+                        "background": "#fcf9f8",
+                        "inverse-on-surface": "#f3f0f0",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#afd0a1",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#dcd9d9",
+                        "inverse-surface": "#303030",
+                        "primary-fixed-dim": "#afd0a1",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#eae7e7",
+                        "on-background": "#1b1c1c",
+                        "outline-variant": "#c3c8bd",
+                        "primary": "#334f2b",
+                        "surface-container": "#f0eded",
+                        "secondary-container": "#fed8c5",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e4e2e1",
+                        "on-tertiary-fixed": "#1b1c19",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#73796f",
+                        "on-primary-fixed": "#062104",
+                        "tertiary-fixed": "#e4e2dd",
+                        "surface-variant": "#e4e2e1",
+                        "on-tertiary-fixed-variant": "#474744",
+                        "secondary-fixed": "#ffdbca",
+                        "on-surface-variant": "#434840",
+                        "secondary": "#74584a",
+                        "surface-container-low": "#f6f3f2",
+                        "tertiary": "#484845",
+                        "primary-container": "#4a6741",
+                        "secondary-fixed-dim": "#e3bfad",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#496640",
+                        "on-primary-fixed-variant": "#324e2a",
+                        "tertiary-container": "#60605c",
+                        "on-secondary-container": "#795d4e",
+                        "on-secondary-fixed": "#2a170c",
+                        "on-primary-container": "#c2e4b4",
+                        "primary-fixed": "#caecbc",
+                        "tertiary-fixed-dim": "#c8c6c2",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#1b1c1c",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#5a4134"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin": "32px",
+                        "xl": "80px",
+                        "lg": "48px",
+                        "md": "24px",
+                        "sm": "12px",
+                        "base": "8px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Noto Serif"],
+                        "label-caps": ["Manrope"],
+                        "h2": ["Noto Serif"],
+                        "h1": ["Noto Serif"],
+                        "body-lg": ["Manrope"],
+                        "body-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "h3": ["24px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "h2": ["36px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                        "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-background min-h-screen flex"> 
+<!-- SideNavBar (Shared Component) -->
+<aside class="flex flex-col fixed left-0 top-0 h-full w-64 border-r border-stone-200 bg-stone-50 z-40">
+<!-- Brand Header -->
+<div class="px-6 py-10"><div class="flex items-center gap-2">
+<img alt="LokFashion Logo" class="w-10 h-10 object-contain" src="image/logo.jpeg" style="">
+<h1 class="text-emerald-900 font-serif font-bold text-2xl" style="">LokFashion</h1>
+</div></div>
+<!-- Artisan Profile -->
+<div class="px-6 mb-8 flex items-center gap-3">
+<img class="w-12 h-12 rounded-full object-cover border border-stone-200" data-alt="close-up portrait of a smiling local artisan in a sunlit craft studio surrounded by woven textiles" src="https://media.istockphoto.com/id/2151669184/id/vektor/ilustrasi-datar-vektor-dalam-skala-abu-abu-avatar-profil-pengguna-ikon-orang-siluet-netral.jpg?s=612x612&w=0&k=20&c=lBH7x2Tf4yiQqTV_pYDp1w_pBRtvMrlhTPi5-fBmd0Y=" style="">
+<div>
+<p class="font-serif font-bold text-emerald-900 text-sm" style="">TIM 19 EKUITAS #9</p>
+<p class="text-stone-500 text-xs font-serif italic" style="">Verified Local Maker</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex-1 flex flex-col space-y-1">
+<a class="flex items-center gap-3 text-stone-500 px-6 py-3 hover:text-emerald-700 transition-colors font-serif text-base" href="#" style="">
+<span class="material-symbols-outlined" data-icon="dashboard" style="">dashboard</span>
+<span class="" style="">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 bg-emerald-50 text-emerald-800 border-r-4 border-emerald-800 font-medium px-6 py-3 transition-colors font-serif text-base" href="#" style="">
+<span class="material-symbols-outlined" data-icon="inventory_2" style="">inventory_2</span>
+<span class="" style="">Inventory</span>
+</a>
+<a class="flex items-center gap-3 text-stone-500 px-6 py-3 hover:text-emerald-700 transition-colors font-serif text-base" href="#" style="">
+<span class="material-symbols-outlined" data-icon="local_shipping" style="">local_shipping</span>
+<span class="" style="">Orders</span>
+</a>
+<a class="flex items-center gap-3 text-stone-500 px-6 py-3 hover:text-emerald-700 transition-colors font-serif text-base" href="#" style="">
+<span class="material-symbols-outlined" data-icon="eco" style="">eco</span>
+<span class="" style="">Impact Metrics</span>
+</a>
+<a class="flex items-center gap-3 text-stone-500 px-6 py-3 hover:text-emerald-700 transition-colors font-serif text-base" href="#" style="">
+<span class="material-symbols-outlined" data-icon="settings" style="">settings</span>
+<span class="" style="">Store Settings</span>
+</a>
+</nav>
+<!-- CTA Action -->
+<div class="p-6">
+<button class="w-full bg-emerald-800 text-white font-serif font-bold py-3 px-4 rounded shadow-sm hover:opacity-90 active:scale-95 transition-all text-sm" style="">
+                Add New Product
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 flex-1 flex flex-col min-h-screen"><div class="px-12 pt-4">
+  <a href="home.html" class="inline-flex items-center gap-2 text-emerald-800 hover:underline">
+    <span class="material-symbols-outlined">arrow_back</span>
+    Home
+  </a>
+</div>
+<!-- TopAppBar (Derived from Shared Component) -->
+<header class="h-20 bg-stone-50/95 backdrop-blur-sm sticky top-0 z-30 border-b border-stone-200 px-12 flex items-center justify-between">
+<div>
+<h2 class="font-serif text-xl font-semibold text-emerald-900" style="">Inventory Management</h2>
+</div>
+<div class="flex items-center gap-8">
+<!-- Search Bar Placeholder -->
+<div class="relative hidden lg:block">
+<input class="bg-stone-100 border-none rounded-full px-5 py-2 text-sm w-64 focus:ring-1 focus:ring-emerald-800" placeholder="Search your products..." type="text">
+<span class="material-symbols-outlined absolute right-4 top-2 text-stone-400 text-xl" data-icon="search" style="">search</span>
+</div>
+<div class="flex items-center gap-4 text-emerald-800">
+<span class="material-symbols-outlined cursor-pointer hover:bg-stone-100 p-2 rounded-full transition-all" data-icon="location_on" style="">location_on</span>
+<div class="relative">
+<span class="material-symbols-outlined cursor-pointer hover:bg-stone-100 p-2 rounded-full transition-all" data-icon="shopping_basket" style="">shopping_basket</span>
+<span class="absolute -top-1 -right-1 bg-secondary w-4 h-4 rounded-full text-[10px] flex items-center justify-center text-white font-bold" style="">3</span>
+</div>
+<span class="material-symbols-outlined cursor-pointer hover:bg-stone-100 p-2 rounded-full transition-all" data-icon="account_circle" style="">account_circle</span>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<section class="p-12 max-w-[1280px] mx-auto w-full">
+<!-- Quick Stats / Impact Overview -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md mb-xl">
+<div class="bg-surface-container-low p-md border border-stone-100 flex flex-col justify-between">
+<div>
+<p class="font-label-caps text-label-caps text-stone-500 mb-xs" style="">TOTAL PRODUK</p>
+<h3 class="font-h3 text-h3 text-primary" style="">24</h3>
+</div>
+<div class="mt-sm flex items-center text-xs text-emerald-700">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="trending_up" style="">trending_up</span>
+<span class="" style="">+2 dari bulan lalu</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-md border border-stone-100 flex flex-col justify-between">
+<div>
+<p class="font-label-caps text-label-caps text-stone-500 mb-xs" style="">PESANAN AKTIF</p>
+<h3 class="font-h3 text-h3 text-primary" style="">08</h3>
+</div>
+<div class="mt-sm flex items-center text-xs text-secondary">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="schedule" style="">schedule</span>
+<span class="" style="">4 Perlu diproses</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-md border border-stone-100 flex flex-col justify-between">
+<div>
+<p class="font-label-caps text-label-caps text-stone-500 mb-xs" style="">ECO IMPACT SAVED</p>
+<h3 class="font-h3 text-h3 text-primary" style="">14.2 kg CO₂</h3>
+</div>
+<div class="mt-sm flex items-center text-xs text-emerald-700">
+<span class="material-symbols-outlined text-sm mr-1" data-icon="eco" style="">eco</span>
+<span class="" style="">Setara dengan 3 pohon</span>
+</div>
+</div>
+</div>
+<!-- Product Header Actions -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-lg gap-md">
+<div>
+<h2 class="font-h2 text-h2 text-on-background mb-xs" style="">Produk Saya</h2>
+<p class="font-body-md text-body-md text-stone-500" style="">Kelola koleksi busana ramah lingkungan Anda.</p>
+</div>
+<a href="sellproduk.html" class="bg-primary text-white font-label-caps text-label-caps px-lg py-4 flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all" style="">
+<span class="material-symbols-outlined" data-icon="add" style="">add</span>
+                    JUAL SEKARANG
+                </a>
+</div>
+<!-- Product Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-xl">
+<!-- Product Card 1 -->
+<div class="group relative bg-white border border-transparent hover:border-stone-100 transition-all duration-300">
+<div class="aspect-[4/5] relative overflow-hidden bg-stone-100 mb-md">
+<img class="w-full h-full object-cover grayscale-[0.2] group-hover:scale-105 transition-transform duration-500" data-alt="minimalist organic cotton t-shirt in cream color displayed on a clean wooden hanger against a white textured wall" src="https://down-id.img.susercontent.com/file/id-11134207-7r98v-lzvs5t1z1szsf8" style="">
+<div class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm border border-stone-100">
+<span class="material-symbols-outlined text-emerald-800 text-sm" data-icon="eco" data-weight="fill" style="">eco</span>
+</div>
+</div>
+<div class="px-xs">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-body-lg text-body-lg text-on-background font-medium" style="">Kaos Linen Polos</h3>
+<p class="font-body-md text-body-md text-primary font-semibold" style="">Rp 15.000</p>
+</div>
+<p class="font-label-caps text-[10px] text-stone-400 mb-md" style="">STOK: 12 UNIT • S, M, L</p>
+<div class="flex gap-2 opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<button class="flex-1 py-2 border border-stone-200 text-stone-600 font-label-caps text-[10px] hover:bg-stone-50 flex items-center justify-center gap-1" style="">
+<span class="material-symbols-outlined text-sm" data-icon="edit" style="">edit</span> EDIT
+                            </button>
+<button class="flex-1 py-2 border border-stone-200 text-error font-label-caps text-[10px] hover:bg-error-container/20 flex items-center justify-center gap-1" style="">
+<span class="material-symbols-outlined text-sm" data-icon="delete" style="">delete</span> HAPUS
+                            </button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group relative bg-white border border-transparent hover:border-stone-100 transition-all duration-300">
+<div class="aspect-[4/5] relative overflow-hidden bg-stone-100 mb-md">
+<img class="w-full h-full object-cover grayscale-[0.2] group-hover:scale-105 transition-transform duration-500" data-alt="hand-woven traditional ikat sarong with natural indigo dyes laid out on a clean flat surface" src="https://down-id.img.susercontent.com/file/id-11134207-7ra0s-mc1oadav6rzt10" style="">
+<div class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm border border-stone-100">
+<span class="material-symbols-outlined text-emerald-800 text-sm" data-icon="eco" data-weight="fill" style="">eco</span>
+</div>
+</div>
+<div class="px-xs">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-body-lg text-body-lg text-on-background font-medium" style="">Kaos Atasan Lengan Panjang</h3>
+<p class="font-body-md text-body-md text-primary font-semibold" style="">Rp 40.00</p>
+</div>
+<p class="font-label-caps text-[10px] text-stone-400 mb-md" style="">STOK: 3 UNIT • ALL SIZE</p>
+<div class="flex gap-2 opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<button class="flex-1 py-2 border border-stone-200 text-stone-600 font-label-caps text-[10px] hover:bg-stone-50 flex items-center justify-center gap-1" style="">
+<span class="material-symbols-outlined text-sm" data-icon="edit" style="">edit</span> EDIT
+                            </button>
+<button class="flex-1 py-2 border border-stone-200 text-error font-label-caps text-[10px] hover:bg-error-container/20 flex items-center justify-center gap-1" style="">
+<span class="material-symbols-outlined text-sm" data-icon="delete" style="">delete</span> HAPUS
+                            </button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group relative bg-white border border-transparent hover:border-stone-100 transition-all duration-300">
+<div class="aspect-[4/5] relative overflow-hidden bg-stone-100 mb-md">
+<img class="w-full h-full object-cover grayscale-[0.2] group-hover:scale-105 transition-transform duration-500" data-alt="eco-friendly canvas tote bag with botanical hand-painted illustrations resting against an old brick wall" src="https://down-id.img.susercontent.com/file/id-11134207-7ra0l-mcj45o1m5bfr20" style="">
+<div class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm border border-stone-100">
+<span class="material-symbols-outlined text-emerald-800 text-sm" data-icon="eco" data-weight="fill" style="">eco</span>
+</div>
+</div>
+<div class="px-xs">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-body-lg text-body-lg text-on-background font-medium" style="">Rok Kerja Abu Polos</h3>
+<p class="font-body-md text-body-md text-primary font-semibold" style="">Rp 25.000</p>
+</div>
+<p class="font-label-caps text-[10px] text-stone-400 mb-md" style="">STOK: 45 UNIT • LARGE</p>
+<div class="flex gap-2 opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<button class="flex-1 py-2 border border-stone-200 text-stone-600 font-label-caps text-[10px] hover:bg-stone-50 flex items-center justify-center gap-1" style="">
+<span class="material-symbols-outlined text-sm" data-icon="edit" style="">edit</span> EDIT
+                            </button>
+<button class="flex-1 py-2 border border-stone-200 text-error font-label-caps text-[10px] hover:bg-error-container/20 flex items-center justify-center gap-1" style="">
+<span class="material-symbols-outlined text-sm" data-icon="delete" style="">delete</span> HAPUS
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State / Placeholder for New Grid Row -->
+<div class="mt-lg border-2 border-dashed border-stone-200 p-xl flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-lg text-stone-300 mb-sm" data-icon="add_circle" style="">add_circle</span>
+<p class="font-body-md text-stone-400" style="">Punya desain baru?</p>
+<button class="mt-md font-label-caps text-primary underline underline-offset-4 hover:text-emerald-700 transition-colors" style="">MULAI JUALAN SEKARANG</button>
+</div>
+</section>
+<!-- Footer (Shared Component) -->
+<footer class="w-full border-t border-stone-200 bg-stone-100 mt-auto">
+<div class="max-w-[1280px] mx-auto py-12 px-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+<div>
+<h2 class="text-lg font-serif font-bold text-emerald-900 mb-4" style="">LokFashion Local UMKM</h2>
+<p class="font-serif text-xs uppercase tracking-widest text-stone-500" style="">© 2024 LokFashion Preloved Local UMKM. Crafted with consciousness.</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<ul class="space-y-2">
+<li class="" style=""><a class="font-serif text-xs uppercase tracking-widest text-stone-500 hover:text-emerald-700 transition-opacity" href="#" style="">Sustainability Report</a></li>
+<li class="" style=""><a class="font-serif text-xs uppercase tracking-widest text-stone-500 hover:text-emerald-700 transition-opacity" href="#" style="">Join as Seller</a></li>
+</ul>
+<ul class="space-y-2">
+<li class="" style=""><a class="font-serif text-xs uppercase tracking-widest text-stone-500 hover:text-emerald-700 transition-opacity" href="#" style="">Shipping Policy</a></li>
+<li class="" style=""><a class="font-serif text-xs uppercase tracking-widest text-stone-500 hover:text-emerald-700 transition-opacity" href="#" style="">Contact Us</a></li>
+</ul>
+</div>
+</div>
+</footer>
+</main>
+</body></html>

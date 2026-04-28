@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600;700&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#c2e4b4",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#496640",
+                    "secondary-fixed-dim": "#e3bfad",
+                    "secondary-fixed": "#ffdbca",
+                    "on-surface": "#1b1c1c",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#484845",
+                    "on-primary-fixed-variant": "#324e2a",
+                    "tertiary-container": "#60605c",
+                    "secondary": "#74584a",
+                    "on-secondary-fixed": "#2a170c",
+                    "on-background": "#1b1c1c",
+                    "on-secondary": "#ffffff",
+                    "outline": "#73796f",
+                    "inverse-surface": "#303030",
+                    "surface-container-high": "#eae7e7",
+                    "surface-container": "#f0eded",
+                    "surface-bright": "#fcf9f8",
+                    "surface": "#fcf9f8",
+                    "surface-variant": "#e4e2e1",
+                    "inverse-primary": "#afd0a1",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#795d4e",
+                    "surface-dim": "#dcd9d9",
+                    "tertiary-fixed": "#e4e2dd",
+                    "on-surface-variant": "#434840",
+                    "on-primary-fixed": "#062104",
+                    "on-tertiary-fixed-variant": "#474744",
+                    "primary-fixed": "#caecbc",
+                    "primary-fixed-dim": "#afd0a1",
+                    "background": "#fcf9f8",
+                    "tertiary-fixed-dim": "#c8c6c2",
+                    "on-tertiary-container": "#dcdbd6",
+                    "on-secondary-fixed-variant": "#5a4134",
+                    "outline-variant": "#c3c8bd",
+                    "secondary-container": "#fed8c5",
+                    "primary-container": "#4a6741",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#e4e2e1",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#334f2b",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-low": "#f6f3f2",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#f3f0f0",
+                    "on-tertiary-fixed": "#1b1c19"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "lg": "48px",
+                    "margin": "32px",
+                    "base": "8px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "xl": "80px",
+                    "xs": "4px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "h1": ["Noto Serif"],
+                    "label-caps": ["Manrope"],
+                    "h3": ["Noto Serif"],
+                    "h2": ["Noto Serif"],
+                    "body-md": ["Manrope"],
+                    "body-lg": ["Manrope"]
+            },
+            "fontSize": {
+                    "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "h3": ["24px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500"}],
+                    "h2": ["36px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            background-color: #fcf9f8;
+            color: #1b1c1c;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-background">
+<!-- Top Navigation Bar -->
+<header class="bg-[#fdfcfb] dark:bg-zinc-900 border-b border-stone-200 dark:border-zinc-800 flex justify-between items-center px-6 h-16 w-full max-w-[1280px] mx-auto sticky top-0 z-50">
+<div class="flex items-center gap-sm">
+    <a href="home.html"
+class="p-2 rounded-full hover:bg-gray-100 transition">
+
+<span class="material-symbols-outlined">
+arrow_back
+</span>
+
+</a>
+<img alt="LokFashion Logo" class="h-8 w-auto object-contain" data-alt="Minimalist elegant logo for LokFashion featuring a stylized leaf and serif typography in deep sage green" src="image/logo.jpeg"/>
+<span class="text-2xl font-bold text-[#4A6741] dark:text-emerald-500 font-serif tracking-tight">LokFashion</span>
+</div>
+<div class="hidden md:flex items-center gap-lg">
+<nav class="flex gap-md">
+<a class="text-stone-500 dark:text-zinc-400 hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors duration-200 px-sm py-xs rounded" href="#">Home</a>
+<a class="text-stone-500 dark:text-zinc-400 hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors duration-200 px-sm py-xs rounded" href="#">Market</a>
+<a class="text-stone-500 dark:text-zinc-400 hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors duration-200 px-sm py-xs rounded" href="#">Activity</a>
+<a class="text-[#4A6741] dark:text-emerald-400 font-semibold px-sm py-xs rounded" href="#">Profile</a>
+</nav>
+</div>
+<div class="flex items-center gap-sm">
+<button class="material-symbols-outlined text-[#4A6741] dark:text-emerald-400 p-2 hover:bg-stone-100 dark:hover:bg-zinc-800 rounded-full active:scale-95 transition-transform" data-icon="account_circle">account_circle</button>
+</div>
+</header>
+<main class="max-w-[1280px] mx-auto px-6 py-lg">
+<!-- User Profile Header -->
+<section class="flex flex-col md:flex-row items-center gap-md mb-xl">
+<div class="relative">
+<div class="w-32 h-32 rounded-full overflow-hidden border-4 border-surface-container shadow-sm">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="Portrait of a creative professional male with a warm smile, wearing a linen shirt, soft natural indoor lighting" src="https://media.istockphoto.com/id/2151669184/id/vektor/ilustrasi-datar-vektor-dalam-skala-abu-abu-avatar-profil-pengguna-ikon-orang-siluet-netral.jpg?s=612x612&w=0&k=20&c=lBH7x2Tf4yiQqTV_pYDp1w_pBRtvMrlhTPi5-fBmd0Y="/>
+</div>
+<button class="absolute bottom-0 right-0 bg-primary p-2 rounded-full text-on-primary shadow-lg border-2 border-surface active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+</div>
+<div class="text-center md:text-left">
+<h1 class="font-h1 text-h2 md:text-h1 text-primary mb-xs">TIM 19 EKUITAS #9</h1>
+<p class="font-body-lg text-on-surface-variant flex items-center justify-center md:justify-start gap-xs">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="eco">eco</span>
+                    Eco-Conscious Curator since 2026
+                </p>
+<div class="mt-sm flex gap-xs justify-center md:justify-start">
+<span class="bg-primary-fixed text-on-primary-fixed text-[10px] font-label-caps px-sm py-xs rounded-full">Level 4 Member</span>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-label-caps px-sm py-xs rounded-full">12 Carbon Saved</span>
+</div>
+</div>
+</section>
+<!-- Dashboard Selection Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Buyer Dashboard Card -->
+<div class="group relative bg-surface-container-lowest p-lg rounded-xl border border-outline-variant hover:border-primary transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer flex flex-col justify-between overflow-hidden">
+<div class="absolute -top-12 -right-12 w-48 h-48 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-colors"></div>
+<div>
+<div class="w-16 h-16 bg-primary-fixed flex items-center justify-center rounded-full mb-md">
+<span class="material-symbols-outlined text-primary text-[32px]" data-icon="shopping_bag">shopping_bag</span>
+</div>
+<h2 class="font-h2 text-h3 text-primary mb-sm">Dashboard Pembeli</h2>
+
+<p class="font-body-md text-on-surface-variant mb-md leading-relaxed">
+Kelola pesanan Anda, lacak pengiriman barang ramah lingkungan, dan lihat riwayat kontribusi dampak positif Anda terhadap lingkungan.
+</p>
+
+<a href="loyalti&userprofil.html"
+class="flex items-center text-primary font-bold gap-xs group-hover:translate-x-2 transition-transform">
+
+<span class="font-label-caps uppercase tracking-widest">
+Masuk Dashboard
+</span>
+
+<span class="material-symbols-outlined">
+arrow_forward
+</span>
+
+</a>
+</div>
+</div>
+<!-- Seller Dashboard Card -->
+<div class="group relative bg-surface-container-lowest p-lg rounded-xl border border-outline-variant hover:border-secondary transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer flex flex-col justify-between overflow-hidden">
+<div class="absolute -top-12 -right-12 w-48 h-48 bg-secondary/5 rounded-full blur-3xl group-hover:bg-secondary/10 transition-colors"></div>
+<div>
+<div class="w-16 h-16 bg-secondary-container flex items-center justify-center rounded-full mb-md">
+<span class="material-symbols-outlined text-secondary text-[32px]" data-icon="storefront">storefront</span>
+</div>
+<h2 class="font-h2 text-h3 text-secondary mb-sm">Dashboard Penjual</h2>
+<p class="font-body-md text-on-surface-variant mb-md leading-relaxed">
+                        Pantau performa toko Anda, unggah produk kurasi terbaru, dan kelola laporan keberlanjutan produk fashion Anda.
+                    </p>
+</div>
+<a href="sellerdasboard.html"
+class="flex items-center text-primary font-bold gap-xs group-hover:translate-x-2 transition-transform">
+
+<span class="font-label-caps uppercase tracking-widest">Kelola Toko</span>
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+</section>
+<!-- Quick Links / Settings -->
+<section class="mt-xl">
+<h3 class="font-h3 text-h3 text-on-surface-variant mb-md px-xs border-l-4 border-primary ml-1">Pengaturan Profil</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<div class="p-md bg-white border border-outline-variant rounded-lg flex items-center gap-md hover:bg-surface-container-low transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-tertiary" data-icon="settings">settings</span>
+<span class="font-body-md font-medium">Informasi Akun</span>
+</div>
+<div class="p-md bg-white border border-outline-variant rounded-lg flex items-center gap-md hover:bg-surface-container-low transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-tertiary" data-icon="favorite">favorite</span>
+<span class="font-body-md font-medium">Wishlist Saya</span>
+</div>
+<div class="p-md bg-white border border-outline-variant rounded-lg flex items-center gap-md hover:bg-surface-container-low transition-colors cursor-pointer text-error">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-body-md font-medium">Keluar Sesi</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-4 bg-[#fdfcfb] dark:bg-zinc-900 border-t border-stone-200 dark:border-zinc-800 shadow-sm">
+<div class="flex flex-col items-center justify-center text-stone-400 dark:text-zinc-500 pt-2 transition-all duration-300 ease-in-out hover:text-[#4A6741] dark:hover:text-emerald-300">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-serif text-[11px] uppercase tracking-wider">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-stone-400 dark:text-zinc-500 pt-2 transition-all duration-300 ease-in-out hover:text-[#4A6741] dark:hover:text-emerald-300">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span class="font-serif text-[11px] uppercase tracking-wider">Market</span>
+</div>
+<div class="flex flex-col items-center justify-center text-stone-400 dark:text-zinc-500 pt-2 transition-all duration-300 ease-in-out hover:text-[#4A6741] dark:hover:text-emerald-300">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-serif text-[11px] uppercase tracking-wider">Activity</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#4A6741] dark:text-emerald-400 font-bold border-t-2 border-[#4A6741] pt-2 transition-all duration-300 ease-in-out">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-serif text-[11px] uppercase tracking-wider">Profile</span>
+</div>
+</nav>
+</body></html>

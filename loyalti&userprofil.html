@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#2D3E28",
+                        "secondary": "#5C463A",
+                        "background": "#F9F8F6",
+                        "on-surface": "#1A1C19",
+                        "primary": "#2D3E28",
+                        "on-primary": "#FFFFFF",
+                        "primary-container": "#D6E8CC",
+                        "on-primary-container": "#101F0E",
+                        "surface-container-lowest": "#FFFFFF",
+                        "surface-container-low": "#F4F1EE",
+                        "surface-container": "#EDEAE6",
+                        "surface-container-high": "#E7E4E0",
+                        "outline": "#73796E",
+                        "outline-variant": "#C3C8BC"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "md": "24px",
+                        "margin": "32px",
+                        "lg": "48px",
+                        "sm": "12px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body": ["Manrope", "sans-serif"],
+                        "serif": ["Noto Serif", "serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .tap-highlight-transparent { -webkit-tap-highlight-color: transparent; }
+        .premium-gradient {
+            background: linear-gradient(135deg, #2D3E28 0%, #1A2618 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<header class="sticky top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-surface-container-high">
+<div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+<div class="flex items-center gap-3">
+    <a href="profil.html"
+class="p-2 rounded-full hover:bg-surface-container transition">
+<span class="material-symbols-outlined">
+arrow_back
+</span>
+</a>
+<img alt="LokFashion Logo" class="h-10 w-auto object-contain" src="image/logo.jpeg"/>
+<span class="text-xl font-semibold font-serif text-primary tracking-tight">LokFashion</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium text-on-surface/60 hover:text-primary transition-colors" href="#">Catalog</a>
+<a class="text-sm font-medium text-on-surface/60 hover:text-primary transition-colors" href="mywishlist.html">Wishlist</a>
+<a class="text-sm font-medium text-on-surface/60 hover:text-primary transition-colors" href="points.html">Points</a>
+<a class="text-sm font-semibold text-primary border-b-2 border-primary pb-1" href="profil.html">Profile</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface/70 hover:text-primary transition-colors"><span class="material-symbols-outlined">redeem</span></button>
+<button class="p-2 text-on-surface/70 hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<button class="md:hidden p-2"><span class="material-symbols-outlined">menu</span></button>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-12 lg:py-16">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Sidebar: Enhanced Profile & Navigation -->
+<aside class="lg:col-span-4 flex flex-col gap-6">
+<!-- Profile Section -->
+<div class="bg-surface-container-lowest p-8 rounded-[2rem] shadow-sm border border-surface-container-high relative overflow-hidden group">
+<div class="flex flex-col items-center text-center">
+<div class="relative w-32 h-32 mb-6">
+<div class="absolute inset-0 rounded-full border-2 border-primary-container animate-pulse"></div>
+<div class="w-full h-full rounded-full bg-surface-container-low flex items-center justify-center border-4 border-white shadow-inner overflow-hidden">
+<span class="material-symbols-outlined text-4xl text-on-surface/20">person</span>
+<!-- Replace with img tag when photo is available -->
+<!-- <img src="..." class="w-full h-full object-cover" /> -->
+</div>
+<button class="absolute bottom-0 right-0 bg-primary text-white p-2 rounded-full shadow-lg border-2 border-white hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm">photo_camera</span>
+</button>
+</div>
+<h1 class="font-serif text-2xl font-semibold text-on-surface mb-1">TIM 19 EKUITAS #9</h1>
+<div class="flex items-center gap-1.5 text-on-surface/50 mb-6">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="text-xs font-medium uppercase tracking-wider">Universitas Negeri Makassar, Indonesia</span>
+</div>
+<div class="inline-flex items-center gap-2 bg-primary/5 px-4 py-2 rounded-full border border-primary/10">
+<span class="material-symbols-outlined text-primary text-base" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="text-primary font-bold text-[10px] tracking-widest uppercase">Artisan Advocate</span>
+</div>
+</div>
+</div>
+<!-- Navigation Cards -->
+<nav class="space-y-3">
+<a class="flex items-center justify-between p-5 bg-surface-container-lowest rounded-2xl border border-surface-container-high hover:border-primary/30 transition-all group" href="mywishlist.html">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-primary-container/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">favorite</span>
+</div>
+<span class="font-bold text-sm">Wishlist</span>
+</div>
+<span class="material-symbols-outlined text-on-surface/30 group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-5 bg-surface-container-lowest rounded-2xl border border-surface-container-high hover:border-primary/30 transition-all group" href="#">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-primary-container/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">receipt_long</span>
+</div>
+<span class="font-bold text-sm">Riwayat Order</span>
+</div>
+<span class="material-symbols-outlined text-on-surface/30 group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-5 bg-surface-container-lowest rounded-2xl border border-surface-container-high hover:border-primary/30 transition-all group" href="#">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center text-on-surface/50">
+<span class="material-symbols-outlined">settings</span>
+</div>
+<span class="font-bold text-sm">Pengaturan</span>
+</div>
+<span class="material-symbols-outlined text-on-surface/30 group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+</nav>
+<!-- Active Order (Mini) -->
+<div class="bg-surface-container-low p-6 rounded-2xl">
+<h3 class="text-[10px] font-bold tracking-[0.2em] text-secondary uppercase mb-4">Current Order</h3>
+<div class="flex items-center gap-4 bg-white p-3 rounded-xl border border-surface-container-high">
+<img alt="Organic Linen Shirt" class="w-12 h-12 rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOfmxCJhPG7e9lCks4QEONlu7aBRKoVr5hT9hpsAI7oZ_Vic0qVy6x99hOoa1BxC6mL_7ybrwOmCd5swi5_D6MrIH0QdSMw-jXujUX63kUzuE7VSq3LQuX7R-VKGNk2ChekMKDXebrOYp4dg4onCnn7oim7e2IwEQb4AbNAyXlJRD2Fy82iIrRku_d3f2vilI35uAQorUNPDA85La1UkChWU-x9Rq0Pwe0YRa_KyUvHLSIj_SGvig4JBJ2Z97OhjxNzXc1sQ7VeqA"/>
+<div class="flex-1">
+<p class="text-xs font-bold">Organic Linen Shirt</p>
+<p class="text-[10px] text-on-surface/50">Arriving in 2 days</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content: Points & Rewards -->
+<section class="lg:col-span-8 flex flex-col gap-8">
+<!-- Loyalty Hero -->
+<div class="premium-gradient rounded-[2rem] p-8 md:p-12 text-white relative overflow-hidden shadow-xl">
+<div class="relative z-10 grid md:grid-cols-2 gap-8 items-center">
+<div>
+<p class="text-[11px] font-bold tracking-[0.2em] text-primary-container/80 uppercase mb-4">Loyalty Tier Balance</p>
+<div class="flex items-baseline gap-2 mb-8">
+<span class="text-6xl md:text-7xl font-serif font-semibold">2,450</span>
+<span class="text-xl font-serif text-primary-container/70">PTS</span>
+</div>
+<div class="flex gap-4">
+<div class="glass-card rounded-2xl p-4 flex-1">
+<div class="flex items-center gap-3 mb-1">
+<span class="material-symbols-outlined text-primary-container text-xl">eco</span>
+<span class="text-[10px] font-bold tracking-wider opacity-60">CO2 SAVED</span>
+</div>
+<p class="text-lg font-bold">12.4 <span class="text-xs font-normal opacity-70">kg</span></p>
+</div>
+<div class="glass-card rounded-2xl p-4 flex-1">
+<div class="flex items-center gap-3 mb-1">
+<span class="material-symbols-outlined text-primary-container text-xl">water_drop</span>
+<span class="text-[10px] font-bold tracking-wider opacity-60">WATER SAVED</span>
+</div>
+<p class="text-lg font-bold">450 <span class="text-xs font-normal opacity-70">L</span></p>
+</div>
+</div>
+</div>
+<div class="hidden md:flex justify-end">
+<div class="relative">
+<div class="w-48 h-48 rounded-full border border-white/10 flex items-center justify-center">
+<div class="w-40 h-40 rounded-full border border-white/20 flex items-center justify-center">
+<div class="w-32 h-32 rounded-full bg-primary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-5xl opacity-40">loyalty</span>
+</div>
+</div>
+</div>
+<div class="absolute top-0 right-0 bg-secondary px-3 py-1 rounded-full text-[10px] font-bold tracking-tighter">ELITE MEMBER</div>
+</div>
+</div>
+</div>
+<div class="absolute -right-12 -bottom-12 w-64 h-64 bg-primary-container/5 rounded-full blur-3xl"></div>
+</div>
+<!-- Rewards & History -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Redeem Points -->
+<div class="bg-surface-container-lowest p-8 rounded-2xl border border-surface-container-high flex flex-col">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-serif text-xl font-semibold">Curated Rewards</h3>
+<span class="material-symbols-outlined text-secondary">redeem</span>
+</div>
+<div class="space-y-3 mb-6">
+<div class="group flex items-center justify-between p-4 bg-background hover:bg-primary-container/20 border border-transparent hover:border-primary/20 rounded-xl transition-all cursor-pointer">
+<div>
+<p class="font-bold text-sm">£15 Gift Credit</p>
+<p class="text-[11px] text-on-surface/50">1,500 points</p>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+<div class="group flex items-center justify-between p-4 bg-background hover:bg-primary-container/20 border border-transparent hover:border-primary/20 rounded-xl transition-all cursor-pointer">
+<div>
+<p class="font-bold text-sm">Hemp Tote Bag</p>
+<p class="text-[11px] text-on-surface/50">800 points</p>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+<div class="group flex items-center justify-between p-4 bg-background hover:bg-primary-container/20 border border-transparent hover:border-primary/20 rounded-xl transition-all cursor-pointer">
+<div>
+<p class="font-bold text-sm">Forest Restoration</p>
+<p class="text-[11px] text-on-surface/50">500 points • 1 Tree</p>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<button class="mt-auto text-[10px] font-bold tracking-[0.15em] text-secondary uppercase hover:text-primary transition-colors text-center border-t border-surface-container pt-4">Browse All Rewards</button>
+</div>
+<!-- Point History -->
+<div class="bg-surface-container-lowest p-8 rounded-2xl border border-surface-container-high">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-serif text-xl font-semibold">Activity Ledger</h3>
+<span class="material-symbols-outlined text-secondary">history</span>
+</div>
+<div class="space-y-6">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-sm font-bold">Wool Sweater Purchase</p>
+<p class="text-[11px] text-on-surface/40 font-medium">Oct 12, 2023</p>
+</div>
+<span class="text-sm font-bold text-primary">+120</span>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-sm font-bold">In-store Recycling</p>
+<p class="text-[11px] text-on-surface/40 font-medium">Oct 05, 2023</p>
+</div>
+<span class="text-sm font-bold text-primary">+50</span>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<p class="text-sm font-bold">Ceramic Collection</p>
+<p class="text-[11px] text-on-surface/40 font-medium">Sep 28, 2023</p>
+</div>
+<span class="text-sm font-bold text-primary">+85</span>
+</div>
+</div>
+<button class="w-full mt-10 text-[10px] font-bold tracking-[0.15em] text-secondary uppercase hover:text-primary transition-colors text-center border-t border-surface-container pt-4">Statement Archive</button>
+</div>
+</div>
+<!-- Story Section -->
+<div class="bg-white p-8 md:p-12 rounded-[2rem] border border-surface-container-high flex flex-col md:flex-row items-center gap-10 shadow-sm">
+<div class="flex-1 text-center md:text-left">
+<span class="text-[10px] font-bold tracking-[0.2em] text-primary/40 uppercase mb-4 block">Meet the Makers</span>
+<h3 class="font-serif text-3xl font-semibold text-on-surface mb-6">Tracing Your Wool Sweater</h3>
+<p class="text-on-surface/60 leading-relaxed mb-8">Discover the hands behind your garments. Your latest purchase was hand-knitted by Sofia in her sun-drenched Porto workshop, using local regenerative fibers.</p>
+<button class="bg-primary text-white px-8 py-4 rounded-xl font-bold text-sm hover:bg-on-surface transition-all shadow-lg shadow-primary/10">Read Sofia's Story</button>
+</div>
+<div class="w-full md:w-2/5 aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl relative group">
+<img alt="Artisan at work" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000" src="https://runmarket.id/wp-content/uploads/2022/09/portrait-beautiful-young-asian-business-woman-work-from-home-with-laptop-mobile-phone-with-cardboard-box-ready-shipping.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<footer class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-4 bg-white/90 backdrop-blur-lg border-t border-surface-container-high shadow-2xl rounded-t-3xl">
+<a class="flex flex-col items-center gap-1 text-on-surface/40 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">storefront</span>
+<span class="text-[10px] font-bold">SHOP</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface/40 hover:text-primary transition-colors" href="mywishlist.html">
+<span class="material-symbols-outlined text-2xl">favorite</span>
+<span class="text-[10px] font-bold">WISHLIST</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface/40 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">loyalty</span>
+<span class="text-[10px] font-bold">REWARDS</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="text-[10px] font-bold">PROFILE</span>
+</a>
+</footer>
+</body></html>
